@@ -10,6 +10,18 @@ suppressMessages({
 })
 here::i_am("R_Scripts/4_county_autor_guide.R")   # root = project, not R_Scripts/
 
+# Replication zips are not in git: download them if missing
+options(timeout = 300)
+zips <- c(
+  "Data/county/adhm_2020/ADHM-PoliticalPolarization-FileArchive.zip" =
+    "https://www.ddorn.net/data/ADHM-PoliticalPolarization-FileArchive.zip",
+  "Data/county/bbc_2019/Replication_BBC_15Oct19.zip" =
+    "https://data.nber.org/data-appendix/w26434/Replication_BBC_15Oct19.zip")
+for (f in names(zips)) if (!file.exists(here(f))) {
+  dir.create(dirname(here(f)), recursive = TRUE, showWarnings = FALSE)
+  download.file(zips[[f]], here(f), mode = "wb", quiet = TRUE)
+}
+
 read_dta_from_zip <- function(zip, member) {
   dir <- tempfile(); dir.create(dir)
   read_dta(unzip(zip, files = member, exdir = dir))

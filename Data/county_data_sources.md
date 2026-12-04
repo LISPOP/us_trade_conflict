@@ -9,8 +9,8 @@ checked on those dates.
 | Folder | File | Notes |
 |---|---|---|
 | `results_2026_civicapi/` | `counties.json` (1.3 MB) | From `jcalepos146/Electoral-Path-2026`, commit `9a5d32a` of 9 Nov 2026. Unofficial counts; re-download after certification |
-| `adhm_2020/` | `ADHM-PoliticalPolarization-FileArchive.zip` (3.6 MB) | Not extracted. Holds Stata data and do-files, including `dta/president_2000_2016.dta` and `dta/house_2002_2016.dta`, plus `Readme.pdf` |
-| `bbc_2019/` | `Replication_BBC_15Oct19.zip` (9.1 MB) | Not extracted. Holds one Stata data file, `workfile_12Jun19.dta` (18 MB), and the do-files for each table |
+| `adhm_2020/` | `ADHM-PoliticalPolarization-FileArchive.zip` (3.6 MB) | Not in git; script 4 downloads it if missing. Not extracted. Holds Stata data and do-files, including `dta/president_2000_2016.dta` and `dta/house_2002_2016.dta`, plus `Readme.pdf` |
+| `bbc_2019/` | `Replication_BBC_15Oct19.zip` (9.1 MB) | Not in git; script 4 downloads it if missing. Not extracted. Holds one Stata data file, `workfile_12Jun19.dta` (18 MB), and the do-files for each table |
 
 Checks run 2026-11-11:
 
