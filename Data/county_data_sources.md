@@ -1,6 +1,8 @@
 # County-level data sources: 2026 midterm vote and trade exposure
 
-Compiled 2026-11-11; links were checked that day.
+Compiled 2026-11-11. Updated 2026-12-03 with Canada's September 2026 tariff
+orders, our county exposure measure and new results sources. Links were
+checked on those dates.
 
 ## Downloaded to `Data/county/` (2026-11-11)
 
@@ -91,10 +93,63 @@ data, shapefiles, figures) were skipped. Checks on the dataset:
 - Free working-paper version (CESifo WP 8856): https://www.cesifo.org/DocDL/cesifo1_wp8856.pdf
 - Replication package (Stata, CC BY 4.0): https://data.mendeley.com/datasets/33jbvtypvv/3
 
+**Two more candidates (found 2026-12-03, not downloaded):**
+
+- Autor, Beck, Dorn and Hanson, "Help for the Heartland? The Employment and
+  Electoral Effects of the Trump Tariffs in the United States" (NBER WP 32082,
+  2024). Areas more exposed to the 2018-19 US import tariffs voted more for
+  Trump in 2020; foreign retaliation only modestly reduced that. Uses commuting
+  zones, not counties. https://www.nber.org/papers/w32082 ; August 2024
+  version, extended to 2024:
+  https://economics.mit.edu/sites/default/files/2024-08/Help_for_the_Heartland_20240815.pdf
+- Fetzer and Schwarz (2021), "Tariffs and Politics: Evidence from Trump's Trade
+  Wars", Economic Journal 131(636): 1717-1741. Retaliatory tariffs targeted
+  counties that swung to Trump in 2016. https://doi.org/10.1093/ej/ueaa122 ;
+  free copy: https://wrap.warwick.ac.uk/142997/
+
 ## 2. County-level trade exposure
 
-No ready-made county measure of exposure to **Canada's** 2025 counter-tariffs
-was found. Options, best first:
+### Our measure: Canada's September 2026 counter-tariffs (built 2026-12-03)
+
+Files in `Data/county/canada_exposure_2026/`, built by
+`R_Scripts/3c_build_canada_exposure_2026.R` (method, checks and limits in the
+folder's README). It follows Blanchard, Bown and Chor: for each tariffed
+product, the tariff increase times 2024 imports from the US; products are
+mapped to industries, industries to counties by each county's share of US jobs
+in the industry, and the total is divided by residents aged 15-64.
+
+The two orders, both in force 8 September 2026 (Canada Gazette, 23 Sep 2026):
+
+- SOR/2026-186, United States Surtax Order (2026): 21 tariff items at 15%, 172
+  at 25% and 142 at 50%, plus 14 Chapter 98-99 items (left out). All new: the
+  2025 consumer-goods counter-tariffs were repealed on 1 Sep 2025. The order's
+  impact statement says $27.6 billion of imports; 2024 Statistics Canada data
+  give C$20.5 billion.
+  https://gazette.gc.ca/rp-pr/p2/2026/2026-09-23/html/sor-dors186-eng.html
+- SOR/2026-187, amending the steel and aluminum order: 271 items raised from
+  25% to 50% (C$14.9 billion of 2024 imports); 23 items stay at 25%.
+  https://gazette.gc.ca/rp-pr/p2/2026/2026-09-23/html/sor-dors187-eng.html
+- Finance Canada's announced list (629 items) is both orders combined, including
+  the 23 steel and aluminum items that stay at 25%:
+  https://www.canada.ca/en/department-finance/news/2026/08/list-of-products-from-the-united-states-subject-to-counter-tariffs-effective-september-8-2026.html
+- `Data/tariffedImportsByState.csv` is that Finance list applied to 2025
+  Statistics Canada data. The script reproduces it within 0.5 points in every
+  state (check run 2026-12-03).
+- Not counted: the autos counter-tariffs (April 2025) and the 25% steel and
+  aluminum rate already in force before September 2026.
+
+Downloaded by the script into `raw/` (not in git):
+
+- Statistics Canada imports by 10-digit product and US state of origin, 2024
+  and 2025: https://www150.statcan.gc.ca/n1/pub/71-607-x/71-607-x2021004-eng.htm
+- Census export concordance, products to NAICS industries (2024 file):
+  https://www.census.gov/foreign-trade/reference/codes/concordance/index.html
+- County Business Patterns 2023, county and state files:
+  https://www2.census.gov/programs-surveys/cbp/datasets/2023/
+- Census county population by age, Vintage 2025 (July 2023 used):
+  https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/
+
+### Other county exposure sources (other tariff rounds)
 
 | Source | What it is | Link |
 |---|---|---|
@@ -105,35 +160,27 @@ was found. Options, best first:
 | Washington Post map, 10 Mar 2025 | County jobs exposed to **Canadian and Chinese** counter-tariffs, built on Brookings data. Underlying file not located | https://www.washingtonpost.com/business/2025/03/10/canada-china-tariffs-american-jobs/ |
 | Richmond Fed WP 26-08 and Economic Brief 25-12 | County effective **US import** tariff rates for 2025 (protection side, not retaliation) | https://www.richmondfed.org/publications/research/working_papers/2026/wp_26-08 |
 
-**Caveat (2026-11-11):** the working paper draft dates Canada's counter-tariffs
-to 7 September 2026. The surtax orders listed in step 1 below are the 2025
-ones; the September 2026 list has not been located yet and is probably the
-one to use.
-
-**Building our own Canada measure** (the Blanchard-Bown-Chor recipe):
-
-1. Canada's surtax lists by tariff item: SOR/2025-66 (other goods), SOR/2025-95
-   (steel and aluminum), plus the autos order, on https://laws-lois.justice.gc.ca.
-   Note the 29 Aug 2025 amendment cut coverage from over 1,800 tariff items to
-   313 as of 1 Sep 2025, so exposure differs before and after that date.
-2. HS-to-NAICS concordance (Census, or Dorn's crosswalks).
-3. County employment by NAICS: Census County Business Patterns or BLS QCEW.
-
 The Census Bureau does not publish exports by county and destination; the
 ITA metro export series has country detail only for the top 50 metros.
 
+The working-paper draft dates Canada's counter-tariffs to 7 September 2026;
+the orders say 8 September.
+
 ## 3. County-level 2026 midterm results
 
-County results do exist, but all are unofficial until states certify (late
-November into December). There is no single national race, so "the county
-vote" means Senate, governor, or all House races combined.
+States have been certifying since late November, but our combined file
+(`county_results_2026_combined.csv`) still uses unofficial counts of 6-9 Nov.
+There is no single national race, so "the county vote" means Senate, governor,
+or all House races combined.
 
 | Source | Coverage | Link |
 |---|---|---|
-| civicAPI, as packaged in `jcalepos146/Electoral-Path-2026` | `data/counties.json`: 3,235 county rows with FIPS. 2026 Republican and Democratic shares of all votes (not two-party shares) for House (3,132 counties), Senate (2,465), governor (2,173), plus 2024 and 2020 presidential margins. Counts as of 9 Nov. Gaps: Alaska, Connecticut, DC | https://github.com/jcalepos146/Electoral-Path-2026 |
+| civicAPI, as packaged in `jcalepos146/Electoral-Path-2026` | `data/counties.json`: 3,235 county rows with FIPS. 2026 Republican and Democratic shares of all votes (not two-party shares) for House (3,132 counties), Senate (2,465), governor (2,173), plus 2024 and 2020 presidential margins. Our copy: counts as of 9 Nov. Refreshed to 24 Nov counts on 24 Nov (not yet downloaded). Gaps: Alaska, Connecticut, DC | https://github.com/jcalepos146/Electoral-Path-2026 |
 | civicAPI directly | Free, no key, attribution required. Does not state its own sources | https://civicapi.org |
 | `pushbuild/us-2026-election-results` | One CSV per state straight from state election offices, CC0, as of 6 Nov. 41 states listed; no county rows for AL, CA, DE, IL, MA, NE, NM, NV, NY, OK, SD, VT, WY and only a few counties for KS, MI, NJ, PA, WI. No FIPS column | https://github.com/pushbuild/us-2026-election-results |
-| MIT Election Data and Science Lab | Nothing for 2026 yet. Official precinct returns usually arrive months later (its 2024 repo was still being updated in May 2026) | https://github.com/MEDSL |
+| MIT Election Data and Science Lab | Official 2026 precinct returns, repository opened 1 Dec 2026. Seven states by 3 Dec (DE, ID, LA, OK, SC, VT, WY), as parquet files; sum precincts to counties. Usually takes months to complete (its 2024 repo was still being updated in May 2026) | https://github.com/MEDSL/2026-elections-official |
+| Heideman, county election results 1990-2024 | House (including counties split between districts), Senate and president by county, 48 states, CC BY 4.0. Gives 2018 and 2022 midterm baselines | https://github.com/pmheideman/us-county-election-results |
+| Call the Map | One national county file of 2026 counts (CSV and JSON). Third-party; sources not checked | https://www.callthemap.com/results/data |
 | Dave Leip's Atlas | Paid; what Blanchard-Bown-Chor used. No 2026 file listed yet | https://uselectionatlas.org |
 | `tonmcg/US_County_Level_Election_Results_08-24` | 2008-2024 presidential by county, for the baseline | https://github.com/tonmcg/US_County_Level_Election_Results_08-24 |
 

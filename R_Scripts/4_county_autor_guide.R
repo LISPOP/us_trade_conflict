@@ -1,33 +1,8 @@
-# ------------------------------------------------------------------
-# County-level models, using Autor, Dorn, Hanson and Majlesi (2020,
-# AER) as the starting guide.
-#
-# STEPS
-#   1. Reproduce the paper's Table 5 (trade exposure and the change in
-#      the county Republican presidential vote share) from its own
-#      replication data, to confirm we have the design right.
-#      Design: county-level change in vote share ~ trade exposure
-#      + controls, weighted by county votes, clustered SEs.
-#   2. Apply the same design to 2026: change from the 2024
-#      presidential margin to the 2026 House margin, by county.
-#      FIRST LOOK ONLY. No county measure of Canada's 2026
-#      counter-tariffs exists yet, so exposure is proxied two ways:
-#        a. tariffedPercent, the state-level counter-tariff exposure
-#           used in script 3, assigned to every county in the state;
-#        b. the county-level 2018 Canadian retaliation shock from
-#           Blanchard, Bown and Chor (old tariff list).
-#      The outcome is the Republican margin (R minus D, in points of
-#      all votes), because the 2026 file has no 2024 two-party shares.
-#      2026 counts are unofficial (civicAPI, 9 Nov 2026).
-#
-# INPUT   Data/county/adhm_2020/ADHM-PoliticalPolarization-FileArchive.zip
-#         Data/county/bbc_2019/Replication_BBC_15Oct19.zip
-#         Data/county/lake_nie_2023/estimationDataset.dta  (2016 controls)
-#         Data/county/county_results_2026_combined.csv     (script 3b)
-#         Data/tariffedImportsByState.csv
-#         (the two zips are not in git; links in Data/county_data_sources.md)
-# OUTPUT  Output/county_models.md
-# ------------------------------------------------------------------
+# County models, following Autor, Dorn, Hanson & Majlesi (2020, AER).
+# 1. Reproduce their Table 5 to check the design.
+# 2. Same design for 2026: change in county Republican margin, 2024 president
+#    to 2026 House/Senate, on exposure to Canada's counter-tariffs (script 3c).
+# Inputs and links: Data/county_data_sources.md. Output: Output/county_models.md
 
 suppressMessages({
   library(haven); library(jsonlite); library(dplyr); library(here)
@@ -116,38 +91,49 @@ ctrl16 <- read_dta(here("Data/county/lake_nie_2023/estimationDataset.dta")) %>%
             manuf = empManufacturingShare2016, agmining = empAgMiningShare2016,
             age6574 = Age6574share2016)
 
+can26 <- read.csv(here("Data/county/canada_exposure_2026/county_exposure_2026.csv"),
+                  colClasses = c(fips = "character")) %>%
+  select(fips, ts_sept26, filled_share)                # script 3c
+
 cty <- res %>%
   left_join(tariff, by = "st") %>%
   left_join(bbc, by = "fips") %>%
   left_join(ctrl16, by = "fips") %>%
+  left_join(can26, by = "fips") %>%
   mutate(d_house  = rmargin26_house - rmargin24,
          d_senate = rmargin26_senate - rmargin24,
          trend2024 = rmargin24 - rmargin20,
-         # standardise both exposure measures so coefficients are per 1 SD
+         # exposure in SDs, so coefficients are per 1 SD
+         z_can26  = as.numeric(scale(ts_sept26)),
          z_state  = as.numeric(scale(tariffedPercent)),
          z_county = as.numeric(scale(can_retal_2018)))
 
 controls <- c("rmargin24", "trend2024", "college", "white", "manuf",
               "agmining", "age6574")
-fit <- function(y, x, ctrl) {
-  d <- cty[complete.cases(cty[, c(y, x, ctrl, "votes24", "st")]), ]
+fit <- function(y, x, ctrl, keep) {
+  d <- cty[keep, ]
+  d <- d[complete.cases(d[, c(y, x, ctrl, "votes24", "st")]), ]
   m <- lm(reformulate(c(x, ctrl), y), data = d, weights = votes24)
   se <- sqrt(diag(vcovCL(m, cluster = d$st)))[x]
   c(cell(coef(m)[x], se), nrow(d), length(unique(d$st)))
 }
-models <- expand.grid(y = c("d_house", "d_senate"), x = c("z_state", "z_county"),
-                      stringsAsFactors = FALSE)
-table2026 <- do.call(rbind, lapply(seq_len(nrow(models)), function(i) {
-  y <- models$y[i]; x <- models$x[i]
-  a <- fit(y, x, character(0)); b <- fit(y, x, controls)
-  data.frame(
-    Outcome = ifelse(y == "d_house", "House 2026 vs. president 2024",
-                     "Senate 2026 vs. president 2024"),
-    Exposure = ifelse(x == "z_state", "State counter-tariff share (current)",
-                      "County Canadian retaliation shock (2018)"),
-    `No controls` = a[1], `With controls` = b[1],
-    Counties = b[2], States = b[3], check.names = FALSE)
-}))
+all <- rep(TRUE, nrow(cty))
+reported <- !is.na(cty$filled_share) & cty$filled_share <= 0.5
+specs <- list(
+  list(x = "z_can26",  keep = all,      lab = "County counter-tariff shock (Sept 2026)"),
+  list(x = "z_can26",  keep = reported, lab = "Same, counties with mostly reported jobs"),
+  list(x = "z_state",  keep = all,      lab = "State share of exports on Canada's list (2026)"),
+  list(x = "z_county", keep = all,      lab = "County Canadian retaliation shock (2018)"))
+table2026 <- do.call(rbind, lapply(c("d_house", "d_senate"), function(y)
+  do.call(rbind, lapply(specs, function(s) {
+    a <- fit(y, s$x, character(0), s$keep); b <- fit(y, s$x, controls, s$keep)
+    data.frame(
+      Outcome = ifelse(y == "d_house", "House 2026 vs. president 2024",
+                       "Senate 2026 vs. president 2024"),
+      Exposure = s$lab, `No controls` = a[1], `With controls` = b[1],
+      Counties = b[2], States = b[3], check.names = FALSE)
+  }))))
+r18 <- with(cty, cor(ts_sept26, can_retal_2018, use = "complete.obs"))
 
 # --- Output ---------------------------------------------------------
 out <- c(
@@ -163,7 +149,7 @@ out <- c(
   "",
   kable(table5, format = "pipe", row.names = FALSE),
   "",
-  "## Table 2. First look at 2026 (exploratory)",
+  "## Table 2. 2026 county models (preliminary)",
   "",
   "OLS. Outcome: change in the county Republican margin (R minus D, points of",
   "all votes) from the 2024 presidential vote to the 2026 vote. Coefficients",
@@ -171,16 +157,21 @@ out <- c(
   "clustered by state. Controls: 2024 margin, 2020-2024 change in margin, and",
   "2016 college, white, manufacturing, agriculture/mining and age 65-74 shares.",
   "",
+  "Main exposure: Canadian dollars of new tariff per resident aged 15-64, from",
+  "Canada's September 2026 surtax orders, apportioned to counties by industry",
+  "jobs (`R_Scripts/3c_build_canada_exposure_2026.R`). \"Mostly reported jobs\"",
+  "drops counties where over half of that figure comes from jobs filled in",
+  "because County Business Patterns gives no industry detail.",
+  sprintf("Its correlation with the 2018 Canada shock is %.2f.", r18),
+  "",
   kable(table2026, format = "pipe", row.names = FALSE),
   "",
   "*+ p < 0.1, \\* p < 0.05, \\*\\* p < 0.01, \\*\\*\\* p < 0.001*",
   "",
-  "Caveats: 2026 counts are unofficial. Neither exposure measure is the one we",
-  "want: the first varies only across states, the second uses Canada's 2018",
-  "tariff list. Alaska, DC, uncontested races, races with a strong",
-  "independent and counties with partial House counts are excluded",
-  "(see `R_Scripts/3b_build_county_results_2026.R`).",
-  "California is excluded because it was still counting on 9 Nov."
+  "Caveats: 2026 counts are unofficial (9 Nov). Alaska, DC, uncontested races,",
+  "races with a strong independent and counties with partial House counts are",
+  "excluded (`R_Scripts/3b_build_county_results_2026.R`). California is",
+  "excluded because it was still counting on 9 Nov."
 )
 writeLines(out, here("Output/county_models.md"))
 cat(out, sep = "\n")

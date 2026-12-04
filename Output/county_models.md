@@ -15,7 +15,7 @@ Outcome: change in the county Republican two-party presidential share.
 |Published, panel A                       |1.54 (0.73)   |5.60 (1.41)    |2.38 (1.24)  |1.75 (0.86)      |1.59 (0.85)     |
 |Published, panel B                       |3.86 (1.48)   |3.98 (1.69)    |1.72 (1.71)  |1.99 (0.97)      |1.71 (0.90)     |
 
-## Table 2. First look at 2026 (exploratory)
+## Table 2. 2026 county models (preliminary)
 
 OLS. Outcome: change in the county Republican margin (R minus D, points of
 all votes) from the 2024 presidential vote to the 2026 vote. Coefficients
@@ -23,18 +23,27 @@ are per one standard deviation of exposure. Weighted by 2024 votes, SEs
 clustered by state. Controls: 2024 margin, 2020-2024 change in margin, and
 2016 college, white, manufacturing, agriculture/mining and age 65-74 shares.
 
-|Outcome                        |Exposure                                 |No controls  |With controls |Counties |States |
-|:------------------------------|:----------------------------------------|:------------|:-------------|:--------|:------|
-|House 2026 vs. president 2024  |State counter-tariff share (current)     |0.59 (0.60)  |-0.23 (0.55)  |2989     |46     |
-|Senate 2026 vs. president 2024 |State counter-tariff share (current)     |0.34 (1.84)  |-0.38 (0.81)  |2179     |30     |
-|House 2026 vs. president 2024  |County Canadian retaliation shock (2018) |-0.07 (0.68) |-0.59 (0.43)  |2989     |46     |
-|Senate 2026 vs. president 2024 |County Canadian retaliation shock (2018) |0.16 (0.91)  |-0.36 (0.37)  |2179     |30     |
+Main exposure: Canadian dollars of new tariff per resident aged 15-64, from
+Canada's September 2026 surtax orders, apportioned to counties by industry
+jobs (`R_Scripts/3c_build_canada_exposure_2026.R`). "Mostly reported jobs"
+drops counties where over half of that figure comes from jobs filled in
+because County Business Patterns gives no industry detail.
+Its correlation with the 2018 Canada shock is 0.66.
+
+|Outcome                        |Exposure                                       |No controls  |With controls |Counties |States |
+|:------------------------------|:----------------------------------------------|:------------|:-------------|:--------|:------|
+|House 2026 vs. president 2024  |County counter-tariff shock (Sept 2026)        |0.33 (0.74)  |-0.47 (0.43)  |2989     |46     |
+|House 2026 vs. president 2024  |Same, counties with mostly reported jobs       |0.30 (0.84)  |-0.61 (0.54)  |1576     |46     |
+|House 2026 vs. president 2024  |State share of exports on Canada's list (2026) |0.59 (0.60)  |-0.23 (0.55)  |2989     |46     |
+|House 2026 vs. president 2024  |County Canadian retaliation shock (2018)       |-0.07 (0.68) |-0.59 (0.43)  |2989     |46     |
+|Senate 2026 vs. president 2024 |County counter-tariff shock (Sept 2026)        |0.66 (1.18)  |-0.21 (0.50)  |2179     |30     |
+|Senate 2026 vs. president 2024 |Same, counties with mostly reported jobs       |0.63 (1.36)  |-0.28 (0.57)  |1121     |30     |
+|Senate 2026 vs. president 2024 |State share of exports on Canada's list (2026) |0.34 (1.84)  |-0.38 (0.81)  |2179     |30     |
+|Senate 2026 vs. president 2024 |County Canadian retaliation shock (2018)       |0.16 (0.91)  |-0.36 (0.37)  |2179     |30     |
 
 *+ p < 0.1, \* p < 0.05, \*\* p < 0.01, \*\*\* p < 0.001*
 
-Caveats: 2026 counts are unofficial. Neither exposure measure is the one we
-want: the first varies only across states, the second uses Canada's 2018
-tariff list. Alaska, DC, uncontested races, races with a strong
-independent and counties with partial House counts are excluded
-(see `R_Scripts/3b_build_county_results_2026.R`).
-California is excluded because it was still counting on 9 Nov.
+Caveats: 2026 counts are unofficial (9 Nov). Alaska, DC, uncontested races,
+races with a strong independent and counties with partial House counts are
+excluded (`R_Scripts/3b_build_county_results_2026.R`). California is
+excluded because it was still counting on 9 Nov.
