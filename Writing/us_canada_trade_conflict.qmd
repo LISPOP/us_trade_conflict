@@ -1,61 +1,53 @@
 ---
-title: "Has The US-Canada Trade Conflict Influence The US Midterms"
-format: html
+title: "Has The US-Canada Trade Conflict Influenced The US Midterms?"
+format: docx
 editor: visual
+author: 
+  - Simon J. Kiss
+  - Jenny Qu
+execute: 
+  echo: false
+  message: false
+  warning: false
 ---
+
+## Introduction 
 
 Canada and the United States have been locked in a bitter conflict since Donald Trump took office in January 2025. Affairs escalated this summer when the US government threatened AMOUNT of tariffs on a range of Canadian exports, despite being covered under the Canada-US-Mexico free trade agreement.
 
-In response, the government of Canada levied the same amount of retaliatory tariffs on American exports to Canada, coming into effect on September 8th, 2026. It is no coincidence that this trade conflict erupted just before the vital midterm elections scheduled for this Tuesday, November 3rd. On the one hand, presumably President Trump was hoping to secure some kind of diplomatic victory in the lead-up to the midterms, while presumably the government of Canada was hoping to hurt Republican chances in the midterms in order to incentivize the administration to back down.
+In response, the government of Canada levied the same amount of retaliatory tariffs on American exports to Canada, coming into effect on September 8th, 2026. It is no coincidence that this trade conflict erupted just before the vital midterm elections scheduled for this Tuesday, November 3rd. On the one hand, presumably President Trump was hoping to secure some kind of trade and diplomatic victory in the lead-up to the midterms where he could argue that he was successfully punishing Canada for stealing American manufacturing jobs. On the other side, presumably the government of Canada was hoping to hurt Republican chances in the midterms in order to incentivize the administration to back down.
+ 
+```{r}
+#| label: run-scripts
+library(kableExtra)
+library(knitr)
+library(DT)
+library(here)
+source("../R_Scripts/3_president_2024_merge_model.R")
+```
+Canadian diplomats will have given much thought into which goods to tariff with what consequences. Canadian trade is highly variable across the United States. In some places like Michigan, it is *really* important; in places like Texas, it barely registers. @tbl-descriptives, below, shows Canada's share of each state's trade.  
 
-Much thought will have gone into which goods to tariff with what consequences. The [CBC reported](https://www.cbc.ca/news/canada/canada-states-hurt-tariffs-9.7321614) the distribution of the effects of Canada's retaliatory tariffs by state. Some states' exports will be hurt by Canadian tariffs, while other states will hardly notice.
+Moreover, not all states are electing senators in this cycle, and of those states that are, not all are actually competitive races where a sudden escalation in the trade conflict with an important trade partner might resonate with voters. 
 
-Is there any evidence, however, that these tariffs have actually affected the midterm election results. 
+After Canada announced its retaliatory tariffs, the [CBC](https://www.cbc.ca/news/canada/canada-states-hurt-tariffs-9.7321614) tried to document the distribution of the effects of Canada's retaliatory tariffs by state. Some states' exports will be hurt by Canadian tariffs, while other states will hardly notice.
+
+Anecdotally, it appears that there might be some reason to think that the international trade conflict might be having some effect. The Republican candidate for the Senate seat in Michigan, Mike Rogers, [ran an ad](https://www.youtube.com/watch?v=klJOCnlziU4) denouncing the tariffs, praising Labatt's beer in October and then doubled down again [in a last minute interview](https://www.cbsnews.com/news/abdul-el-sayed-mike-rogers-michigan-senate-60-minutes-transcript/) with 60 Minutes.
+
+However, that is one race. We wanted to investigate whether or not there was any evidence as to whether or not Canada's retaliatory tariffs of September 8th *specifically* or whether the US-Canada trade conflict in *general* had any discernible effect on the election thus far. 
+
+The TL;DR summary of what we did is that there is *no discernible effect of Canada-US trade or the Canadian retaliatory tariffs on observed Republican support in polls from October to today*. But it is a more complicated analysis than one might think. Here's how we did it. 
 
 ## Data
 
-**Polls.** Our polls come from the *New York Times* polling database, which collects publicly released polls for the 2026 Senate, House and governor races.[^polls] We keep general-election polls for U.S. Senate races and for individual U.S. House districts. For each poll we take the Republican candidate's two-party share: the Republican's support divided by the combined support for the Republican and the leading opponent. This removes undecided respondents, who appear in polls but not in election results.
+To construct our dependent variable, we started with the support for the Republican candidate in US Senate elections and congressional districts registered in polls contained in the *New York Times* polling database, which collects publicly released polls for the 2026 Senate and House races.[^polls] For each poll we take the Republican candidate's two-party share: the Republican's support divided by the combined support for the Republican and the leading opponent. This removes undecided respondents, who appear in polls but not in election results. Note that we only included polls from October 1st onward on the grounds that any kind of impact of retaliatory tariffs announced on September 8th might have taken some time to register on voters' radar. 
 
-**Presidential vote.** Our benchmark is Donald Trump's 2024 two-party share of the vote. For Senate polls we use the statewide result, taken from Wikipedia's state-by-state results table.[^pres] For House polls we use the result in that congressional district, on the district lines used in 2026, from *The Downballot*'s district-level calculations.[^downballot] Our outcome is the gap between the two: the Republican's 2026 poll share minus Trump's 2024 share in the same state or district. A negative number means Republicans are polling behind Trump's 2024 result.
+Then, to put this level of Republican support in some kind of context, we subtracted the vote for Donald Trump in that state for Senate polls or that congressional district in the 2024 US election race. For Senate polls we use the statewide result, taken from Wikipedia's state-by-state results table.[^pres] For polls of congressional election campaigns it is a little bit trickier as there has been redistricting in many states between 2024 and 2026. That makes it impossible to compare poll results for congressional campaigns today against vote results in 2024 in districts that have changed or no longer exist. So, for House polls we use the result in that congressional district, on the district lines used in 2026, from *The Downballot*'s district-level calculations.[^downballot] Our outcome is the gap between the two: the Republican's 2026 poll share minus Trump's 2024 share in the same state or district. A negative number means Republicans are polling behind Trump's 2024 result, and a positive number indicates that the Republican candidate is doing better. 
 
-**Trade.** We measure each state's trade ties to Canada in two ways.
+Then, we measure each state's trade ties to Canada in two ways, building on two different ways of thinking about how the current conflict might impact the election. On the one hand, it's interesting to think about whether voters might now be concerned about lower exports to Canada for goods that are now subjected to Canadian retaliatory tariffs. This might affect workers in firms faced with a loss of customers. So, we gathered each state's exposure to the Canadian retaliatory tariffs from a CBC news story. It is the share of a state's goods shipped to Canada that are on Canada's retaliatory tariff list. It divides the value of a state's exports to Canada that face the counter-tariffs by the value of all its exports to Canada. It was built from Statistics Canada's merchandise trade data, which record Canada's imports by the U.S. state they come from, in Canadian dollars.[^statcan] Arkansas (20.2%) and Wisconsin (16.9%) have the largest shares of their exports to Canada hit, while Ohio, Illinois and Pennsylvania have the largest dollar amounts.[^cbc]
 
--   **Counter-tariff exposure** is the share of a state's goods shipped to Canada that are on Canada's retaliatory tariff list. It divides the value of a state's exports to Canada that face the counter-tariffs by the value of all its exports to Canada. We built it from Statistics Canada's merchandise trade data, which record Canada's imports by the U.S. state they come from, in Canadian dollars.[^statcan] This follows the approach the CBC used to rank states, and it gives the same ranking: Arkansas (20.2%) and Wisconsin (16.9%) have the largest shares of their exports to Canada hit, while Ohio, Illinois and Pennsylvania have the largest dollar amounts.[^cbc]
--   **Canada's share of overall trade** is how much of a state's total goods trade is with Canada, whether or not those goods face counter-tariffs. It adds a state's exports to Canada and imports from Canada, and divides by its exports to and imports from the whole world. These figures are 2025 U.S. Census Bureau data from the International Trade Administration's TradeStats Express.[^ita]
+However, maybe the trade conflict works in a more generalized way. After all, American tariffs on Canadian goods coming into the US might not just affect workers in firms that use those goods as inputs, but it might affect consumers overall as the US tariffs put upward pressure on prices and, in general, jeopardize good will with an important trading partner. So we measured Canada's share of overall trade as how much of a state's total goods trade (import or export) is with Canada. It adds a state's exports to Canada and imports from Canada, and divides by its exports to and imports from the whole world. These figures are 2025 U.S. Census Bureau data from the International Trade Administration's TradeStats Express.[^ita]
 
-The two measures answer different questions. Counter-tariff exposure asks how much of what a state sells to Canada is now taxed, so it captures the deliberate targeting of Canada's tariff list. Canada's share of overall trade asks how much a state depends on Canada at all. A state can trade heavily with Canada but face little exposure if its main exports were left off the list, or trade little with Canada but have most of that trade hit. Both measures are at the state level, so every House district in a state gets its state's values.
-
-```{r}
-#| label: tbl-trade
-#| tbl-cap: "Canada trade measures for each state in the polling data (%)"
-#| echo: false
-#| message: false
-#| warning: false
-
-library(dplyr)
-
-polls <- read.csv("../Data/polls_tariffs_pres2024.csv")
-
-state_trade <- polls |>
-  group_by(State = state_name) |>
-  summarise(
-    "Senate polls"              = sum(chamber == "Senate"),
-    "House polls"               = sum(chamber == "House"),
-    "Counter-tariff exposure"   = first(tariffedPercent),
-    "Canada share of exports"   = first(canada_share_exports),
-    "Canada share of imports"   = first(canada_share_imports),
-    "Canada share of all trade" = first(canada_share_total_trade)
-  ) |>
-  arrange(desc(`Counter-tariff exposure`))
-
-# Average row: each state counts once, however many polls it has
-state_avg <- state_trade |>
-  summarise(State = "Average across states",
-            across(ends_with("polls"), sum),
-            across(-c(State, ends_with("polls")), mean))
-
-knitr::kable(bind_rows(state_trade, state_avg), digits = 1)
-```
+For reference, @tbl-descriptives at the end of this blog post summarizes these variables by state.
 
 [^polls]: *The New York Times*, 2026 election polls, downloaded as CSV files: [Senate](https://www.nytimes.com/newsgraphics/polls/senate.csv) and [House](https://www.nytimes.com/newsgraphics/polls/house.csv).
 
@@ -69,8 +61,92 @@ knitr::kable(bind_rows(state_trade, state_avg), digits = 1)
 
 [^ita]: U.S. Census Bureau data via the International Trade Administration, ["TradeStats Express: Trade by Partner by State"](https://www.trade.gov/data-visualization/tradestats-express-trade-partner-state), annual 2025, all merchandise.
 
-RESULTS
-Generate a table of descriptive statistics for the data sets. 
+## Results
 
-CONCLUSION
-Summarize the conclusion, story of null finding . 
+The basic formal analysis is based on regressing the Republican performance in polls (relative to 2024) on the share of Canada trade (measured in two ways) with two control variables. The first is whether or not the poll is for a campaign where the Republican is an incumbent and the second is the *level* of support that the Republican received in the state or the House district in 2024. The first is included as incumbency is a massive predictor of electoral support in midterm elections.[^incumbent] The second is included because we are *not* measuring the effect of the US-Canada trade conflict on the level of support expressed by a Republican in a poll. We are measuring the effect of the conflict on the *difference* between what the Republicans received in the same jurisdiction in 2024 and what is being expressed in polls today. The former strategy would compare, for example, a level of support of 52% for the Republican Senate candidate in Florida with a 44% level of support for a Republican Senate candidate in California. It is more informative to measure how that 52% support in Florida compares with 2024 with how that 44% level of support compares with 2024 in California. But if the Republicans had high levels of support in a state in 2024, then *by definition*, they have a higher probability of losing support in this cycle, this necessitates including the 2024 baseline as a control variable. 
+
+```{r}
+#| label: tbl-model-summary
+#| tbl-cap: "Republican support in 2026 polls as a function of state exposure to trade, candidate incumbency and support for Trump in 2024"
+exposure_tbl
+```
+
+Looking at @tbl-model-summary, we see almost no effect of the two different ways of measuring a state's exposure to Canadian trade on Republican support now. The only exception is that it appears that Republicans are doing slightly *better* in Senate elections in states with high levels of exposure to Canadian trade; not worse. To be clear, this is a very small effect. For each increased percentage point in exposure to Canadian trade, the average Republican Senate candidate is doing about 0.07 percentage points better than would be predicted. 
+
+Some of this result comes from one specific state, Maine, where there is a combination of high exposure to Canadian trade (59%) *and* the Republican candidate, long-time Senator Susan Collins is polling significantly ahead of Trump's 2024 election result in that state. So that is a very idiosyncratic result of a border state, with a lot of Canadian trade and an already popular Senator, doing better than Trump did in the same state. 
+
+If we look at the row for Trump's 2024 two-party share, the real story emerges. Across the board, there are negative relationships between the level of support for the Republicans in 2024 and the poll results in the same states and same districts today. For each percentage point that Trump won in 2024, Republican candidates are losing about 0.41 to 0.45 percentage points in Senate polls and losing between 0.15 and 0.16 percentage points in House district polls, controlling for incumbency status and Canadian trade. 
+
+This is consistent with what a lot of political science research into US midterm elections which emphasize the thermostatic nature of voting patterns. There is some dynamic that leads to one party winning a presidential election and then, frustrated with administration's inability to live up to standards, there is a backlash against it.[^thermostatic]
+
+[^thermostatic]: Grossmann, Matt, and Christopher Wlezien. “A Thermostatic Model of Congressional Elections.” American Politics Research 52, no. 4 (2024): 355–66. [https://doi.org/10.1177/1532673X241253813](https://doi.org/10.1177/1532673X241253813).
+
+To visualize this effect, @fig-thermostatic shows the percentage point change in the president's party's share of the two-party House vote at every midterm from 1950 to 2022. So, going into these midterms, Trump was already in trouble, and he was in trouble precisely in those states he did the best, precisely because those levels were probably somewhat elevated. 
+
+
+```{r}
+#| label: fig-thermostatic
+#| fig-cap: "Change in the president's party's share of the two-party House vote at each midterm, 1950-2022"
+#| fig-width: 9
+#| fig-height: 5
+
+source("../R_Scripts/4_thermostatic_plot.R")
+p
+```
+
+
+
+
+
+[^incumbent]: Abramowitz, Alan I. “Name Familiarity, Reputation, and the Incumbency Effect in a Congressional Election.” Western Political Quarterly 28, no. 4 (1975): 668–84. [https://doi.org/10.1177/106591297502800405](https://doi.org/10.1177/106591297502800405).
+
+## Conclusion
+
+Overall, there is not a lot of evidence in these data that the US-Canada trade conflict is having any discernible effect on poll results for Republican candidates as we head into tomorrow's elections. We might have expected the Republicans to be doing worse in states that are most heavily linked to Canada via export or import, or we might have expected the same in those states whose exports were dominated by products now subject to Canadian retaliatory tariffs, but that doesn't show up. 
+
+How do we square these results with the observations that the Mike Rogers campaign seems to think it's important for him to distance himself from the trade conflict? There are three possibilities. First, there is a pretty big discrepancy here where we are comparing district level results with state level measures of US-Canada trade. There are in fact measures of US-Canada trade at the *county* level, but our measures of US-Canada trade are at the *state* level. A state like Michigan is a big place, but it's not clear that a voter in the Upper Peninsula would care all that much about a US-Canada conflict in the same way that an auto-worker in Detroit might. When we get actual vote results, it might be possible to more closely link US-Canada trade to the district level results. Second, these polls come from October, some of which were fielded *after* Mike Rogers aired the ad distancing himself from the conflict. That means that the null effect here might actually be a product of an earlier effect but which spurred a candidate to change strategy. 
+
+A third possibility is simply that the US-Canada trade conflict is actually having an effect, but it's not actually linked to whether or not a state trades heavily with Canada or not, but rather it is simply one big piece of bad news that is circulating in the media environment, contributing negatively to the president's approval levels. On this account, everyone is suffering, but repudiating it is only seen as a vote winner in states with some high level of exposure to Canadian trade such as Maine and Michigan. 
+
+## Appendix
+
+
+```{r}
+#| label: tbl-descriptives
+#| tbl-cap: "Republican poll performance against Trump 2024, by state and chamber"
+#| echo: false
+#| message: false
+#| warning: false
+
+# One row per state x chamber, from `post` (script 3: polls since
+# October 1, the model sample). Trade measures are by state, so they
+# repeat across a state's House and Senate rows.
+# Incumbents counts distinct Republican incumbents polled. Trump 2024 is
+# the two-party share averaged over races, not polls: one value per
+# House district (Downballot), the statewide result for Senate.
+descriptives <- post |>
+  group_by(State = state_name, Chamber = chamber) |>
+  summarise(
+    "Polls"                      = n(),
+    "Republican incumbents"      = n_distinct(rep_candidate[incumbent == "yes"]),
+    "Mean R poll minus Trump 2024" = mean(rep_diff, na.rm = TRUE),
+    "Mean Trump 2024 two-party share (%)" =
+      mean(rep_2party_2024[!duplicated(seat_number)], na.rm = TRUE),
+    "Counter-tariff exposure (%)"  = first(tariffedPercent),
+    "Canada share of all trade (%)" = first(canada_share_total_trade),
+    .groups = "drop"
+  ) |>
+  arrange(State, desc(Chamber))
+
+# Interactive table in the HTML; a plain table for the WordPress
+# Markdown (6_post_to_wordpress.R), where JavaScript widgets can't run
+if (knitr::is_html_output()) {
+  descriptives |>
+    datatable(rownames = FALSE, filter = "top",
+              options = list(pageLength = 20)) |>
+    formatRound(5:8, digits = 1)
+} else {
+  knitr::kable(descriptives, digits = 1)
+}
+```
+

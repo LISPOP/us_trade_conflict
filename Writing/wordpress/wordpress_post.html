@@ -1,0 +1,931 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title>WordPress copy</title>
+  <style type="text/css">
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1 id="has-the-us-canada-trade-conflict-influenced-the-us-midterms">Has The US-Canada Trade Conflict Influenced The US Midterms?</h1>
+<p>Simon J. Kiss, Jenny Qu</p>
+<h2 id="introduction">Introduction</h2>
+<p>Canada and the United States have been locked in a bitter conflict since Donald Trump took office in January 2025. Affairs escalated this summer when the US government threatened AMOUNT of tariffs on a range of Canadian exports, despite being covered under the Canada-US-Mexico free trade agreement.</p>
+<p>In response, the government of Canada levied the same amount of retaliatory tariffs on American exports to Canada, coming into effect on September 8th, 2026. It is no coincidence that this trade conflict erupted just before the vital midterm elections scheduled for this Tuesday, November 3rd. On the one hand, presumably President Trump was hoping to secure some kind of trade and diplomatic victory in the lead-up to the midterms where he could argue that he was successfully punishing Canada for stealing American manufacturing jobs. On the other side, presumably the government of Canada was hoping to hurt Republican chances in the midterms in order to incentivize the administration to back down.</p>
+<p>Canadian diplomats will have given much thought into which goods to tariff with what consequences. Canadian trade is highly variable across the United States. In some places like Michigan, it is <em>really</em> important; in places like Texas, it barely registers. Table 2, below, shows Canada’s share of each state’s trade.</p>
+<p>Moreover, not all states are electing senators in this cycle, and of those states that are, not all are actually competitive races where a sudden escalation in the trade conflict with an important trade partner might resonate with voters.</p>
+<p>After Canada announced its retaliatory tariffs, the <a href="https://www.cbc.ca/news/canada/canada-states-hurt-tariffs-9.7321614">CBC</a> tried to document the distribution of the effects of Canada’s retaliatory tariffs by state. Some states’ exports will be hurt by Canadian tariffs, while other states will hardly notice.</p>
+<p>Anecdotally, it appears that there might be some reason to think that the international trade conflict might be having some effect. The Republican candidate for the Senate seat in Michigan, Mike Rogers, <a href="https://www.youtube.com/watch?v=klJOCnlziU4">ran an ad</a> denouncing the tariffs, praising Labatt’s beer in October and then doubled down again <a href="https://www.cbsnews.com/news/abdul-el-sayed-mike-rogers-michigan-senate-60-minutes-transcript/">in a last minute interview</a> with 60 Minutes.</p>
+<p>However, that is one race. We wanted to investigate whether or not there was any evidence as to whether or not Canada’s retaliatory tariffs of September 8th <em>specifically</em> or whether the US-Canada trade conflict in <em>general</em> had any discernible effect on the election thus far.</p>
+<p>The TL;DR summary of what we did is that there is <em>no discernible effect of Canada-US trade or the Canadian retaliatory tariffs on observed Republican support in polls from October to today</em>. But it is a more complicated analysis than one might think. Here’s how we did it.</p>
+<h2 id="data">Data</h2>
+<p>To construct our dependent variable, we started with the support for the Republican candidate in US Senate elections and congressional districts registered in polls contained in the <em>New York Times</em> polling database, which collects publicly released polls for the 2026 Senate and House races.<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a> For each poll we take the Republican candidate’s two-party share: the Republican’s support divided by the combined support for the Republican and the leading opponent. This removes undecided respondents, who appear in polls but not in election results. Note that we only included polls from October 1st onward on the grounds that any kind of impact of retaliatory tariffs announced on September 8th might have taken some time to register on voters’ radar.</p>
+<p>Then, to put this level of Republican support in some kind of context, we subtracted the vote for Donald Trump in that state for Senate polls or that congressional district in the 2024 US election race. For Senate polls we use the statewide result, taken from Wikipedia’s state-by-state results table.<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a> For polls of congressional election campaigns it is a little bit trickier as there has been redistricting in many states between 2024 and 2026. That makes it impossible to compare poll results for congressional campaigns today against vote results in 2024 in districts that have changed or no longer exist. So, for House polls we use the result in that congressional district, on the district lines used in 2026, from <em>The Downballot</em>’s district-level calculations.<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a> Our outcome is the gap between the two: the Republican’s 2026 poll share minus Trump’s 2024 share in the same state or district. A negative number means Republicans are polling behind Trump’s 2024 result, and a positive number indicates that the Republican candidate is doing better.</p>
+<p>Then, we measure each state’s trade ties to Canada in two ways, building on two different ways of thinking about how the current conflict might impact the election. On the one hand, it’s interesting to think about whether voters might now be concerned about lower exports to Canada for goods that are now subjected to Canadian retaliatory tariffs. This might affect workers in firms faced with a loss of customers. So, we gathered each state’s exposure to the Canadian retaliatory tariffs from a CBC news story. It is the share of a state’s goods shipped to Canada that are on Canada’s retaliatory tariff list. It divides the value of a state’s exports to Canada that face the counter-tariffs by the value of all its exports to Canada. It was built from Statistics Canada’s merchandise trade data, which record Canada’s imports by the U.S. state they come from, in Canadian dollars.<a href="#fn4" class="footnote-ref" id="fnref4"><sup>4</sup></a> Arkansas (20.2%) and Wisconsin (16.9%) have the largest shares of their exports to Canada hit, while Ohio, Illinois and Pennsylvania have the largest dollar amounts.<a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a></p>
+<p>However, maybe the trade conflict works in a more generalized way. After all, American tariffs on Canadian goods coming into the US might not just affect workers in firms that use those goods as inputs, but it might affect consumers overall as the US tariffs put upward pressure on prices and, in general, jeopardize good will with an important trading partner. So we measured Canada’s share of overall trade as how much of a state’s total goods trade (import or export) is with Canada. It adds a state’s exports to Canada and imports from Canada, and divides by its exports to and imports from the whole world. These figures are 2025 U.S. Census Bureau data from the International Trade Administration’s TradeStats Express.<a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</sup></a></p>
+<p>For reference, Table 2 at the end of this blog post summarizes these variables by state.</p>
+<h2 id="results">Results</h2>
+<p>The basic formal analysis is based on regressing the Republican performance in polls (relative to 2024) on the share of Canada trade (measured in two ways) with two control variables. The first is whether or not the poll is for a campaign where the Republican is an incumbent and the second is the <em>level</em> of support that the Republican received in the state or the House district in 2024. The first is included as incumbency is a massive predictor of electoral support in midterm elections.<a href="#fn7" class="footnote-ref" id="fnref7"><sup>7</sup></a> The second is included because we are <em>not</em> measuring the effect of the US-Canada trade conflict on the level of support expressed by a Republican in a poll. We are measuring the effect of the conflict on the <em>difference</em> between what the Republicans received in the same jurisdiction in 2024 and what is being expressed in polls today. The former strategy would compare, for example, a level of support of 52% for the Republican Senate candidate in Florida with a 44% level of support for a Republican Senate candidate in California. It is more informative to measure how that 52% support in Florida compares with 2024 with how that 44% level of support compares with 2024 in California. But if the Republicans had high levels of support in a state in 2024, then <em>by definition</em>, they have a higher probability of losing support in this cycle, this necessitates including the 2024 baseline as a control variable.</p>
+<p>Table 1: Republican support in 2026 polls as a function of state exposure to trade, candidate incumbency and support for Trump in 2024</p>
+<table class="cell" style="width:96%;">
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th colspan="2">Senate</th>
+<th colspan="2">House</th>
+</tr>
+<tr>
+<th></th>
+<th>Model 1</th>
+<th>Model 2</th>
+<th>Model 3</th>
+<th>Model 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exposure to Retaliatory Tariffs (%)</td>
+<td>0.08</td>
+<td></td>
+<td>0.09</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>(0.12)</td>
+<td></td>
+<td>(0.10)</td>
+<td></td>
+</tr>
+<tr>
+<td>Exposure to Canadian Trade (%)</td>
+<td></td>
+<td>0.07*</td>
+<td></td>
+<td>-0.00</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>(0.03)</td>
+<td></td>
+<td>(0.02)</td>
+</tr>
+<tr>
+<td>Republican incumbent</td>
+<td>1.00</td>
+<td>0.62</td>
+<td>0.48</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td></td>
+<td>(1.06)</td>
+<td>(1.01)</td>
+<td>(0.73)</td>
+<td>(0.72)</td>
+</tr>
+<tr>
+<td>Trump 2024 two-party share (%)</td>
+<td>-0.45***</td>
+<td>-0.41***</td>
+<td>-0.15+</td>
+<td>-0.16*</td>
+</tr>
+<tr>
+<td></td>
+<td>(0.10)</td>
+<td>(0.07)</td>
+<td>(0.08)</td>
+<td>(0.08)</td>
+</tr>
+<tr>
+<td>Constant</td>
+<td>17.73**</td>
+<td>14.80***</td>
+<td>1.50</td>
+<td>2.72</td>
+</tr>
+<tr>
+<td></td>
+<td>(5.48)</td>
+<td>(4.00)</td>
+<td>(4.52)</td>
+<td>(4.05)</td>
+</tr>
+<tr>
+<td>Num.Obs.</td>
+<td>209</td>
+<td>209</td>
+<td>90</td>
+<td>90</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>0.416</td>
+<td>0.489</td>
+<td>0.103</td>
+<td>0.090</td>
+</tr>
+<tr>
+<td>R2 Adj.</td>
+<td>0.407</td>
+<td>0.481</td>
+<td>0.071</td>
+<td>0.058</td>
+</tr>
+</tbody><tfoot>
+<tr>
+<td colspan="5"><ul>
+<li>p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</li>
+</ul></td>
+</tr>
+</tfoot>
+&#10;</table>
+
+<p>Looking at Table 1, we see almost no effect of the two different ways of measuring a state’s exposure to Canadian trade on Republican support now. The only exception is that it appears that Republicans are doing slightly <em>better</em> in Senate elections in states with high levels of exposure to Canadian trade; not worse. To be clear, this is a very small effect. For each increased percentage point in exposure to Canadian trade, the average Republican Senate candidate is doing about 0.07 percentage points better than would be predicted.</p>
+<p>Some of this result comes from one specific state, Maine, where there is a combination of high exposure to Canadian trade (59%) <em>and</em> the Republican candidate, long-time Senator Susan Collins is polling significantly ahead of Trump’s 2024 election result in that state. So that is a very idiosyncratic result of a border state, with a lot of Canadian trade and an already popular Senator, doing better than Trump did in the same state.</p>
+<p>If we look at the row for Trump’s 2024 two-party share, the real story emerges. Across the board, there are negative relationships between the level of support for the Republicans in 2024 and the poll results in the same states and same districts today. For each percentage point that Trump won in 2024, Republican candidates are losing about 0.41 to 0.45 percentage points in Senate polls and losing between 0.15 and 0.16 percentage points in House district polls, controlling for incumbency status and Canadian trade.</p>
+<p>This is consistent with what a lot of political science research into US midterm elections which emphasize the thermostatic nature of voting patterns. There is some dynamic that leads to one party winning a presidential election and then, frustrated with administration’s inability to live up to standards, there is a backlash against it.<a href="#fn8" class="footnote-ref" id="fnref8"><sup>8</sup></a></p>
+<p>To visualize this effect, Figure 1 shows the percentage point change in the president’s party’s share of the two-party House vote at every midterm from 1950 to 2022. So, going into these midterms, Trump was already in trouble, and he was in trouble precisely in those states he did the best, precisely because those levels were probably somewhat elevated.</p>
+<p><strong>[INSERT FIGURE HERE: upload thermostatic_house_vote.png]</strong></p>
+<p>Figure 1: Change in the president’s party’s share of the two-party House vote at each midterm, 1950-2022</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Overall, there is not a lot of evidence in these data that the US-Canada trade conflict is having any discernible effect on poll results for Republican candidates as we head into tomorrow’s elections. We might have expected the Republicans to be doing worse in states that are most heavily linked to Canada via export or import, or we might have expected the same in those states whose exports were dominated by products now subject to Canadian retaliatory tariffs, but that doesn’t show up.</p>
+<p>How do we square these results with the observations that the Mike Rogers campaign seems to think it’s important for him to distance himself from the trade conflict? There are three possibilities. First, there is a pretty big discrepancy here where we are comparing district level results with state level measures of US-Canada trade. There are in fact measures of US-Canada trade at the <em>county</em> level, but our measures of US-Canada trade are at the <em>state</em> level. A state like Michigan is a big place, but it’s not clear that a voter in the Upper Peninsula would care all that much about a US-Canada conflict in the same way that an auto-worker in Detroit might. When we get actual vote results, it might be possible to more closely link US-Canada trade to the district level results. Second, these polls come from October, some of which were fielded <em>after</em> Mike Rogers aired the ad distancing himself from the conflict. That means that the null effect here might actually be a product of an earlier effect but which spurred a candidate to change strategy.</p>
+<p>A third possibility is simply that the US-Canada trade conflict is actually having an effect, but it’s not actually linked to whether or not a state trades heavily with Canada or not, but rather it is simply one big piece of bad news that is circulating in the media environment, contributing negatively to the president’s approval levels. On this account, everyone is suffering, but repudiating it is only seen as a vote winner in states with some high level of exposure to Canadian trade such as Maine and Michigan.</p>
+<h2 id="appendix">Appendix</h2>
+<p>Table 2: Republican poll performance against Trump 2024, by state and chamber</p>
+<table>
+<thead>
+<tr>
+<th align="left">State</th>
+<th align="left">Chamber</th>
+<th align="right">Polls</th>
+<th align="right">Republican incumbents</th>
+<th align="right">Mean R poll minus Trump 2024</th>
+<th align="right">Mean Trump 2024 two-party share (%)</th>
+<th align="right">Counter-tariff exposure (%)</th>
+<th align="right">Canada share of all trade (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Alabama</td>
+<td align="left">Senate</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">-7.1</td>
+<td align="right">65.4</td>
+<td align="right">10.2</td>
+<td align="right">13.0</td>
+</tr>
+<tr>
+<td align="left">Alabama</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">-4.9</td>
+<td align="right">57.2</td>
+<td align="right">10.2</td>
+<td align="right">13.0</td>
+</tr>
+<tr>
+<td align="left">Alaska</td>
+<td align="left">Senate</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">-7.8</td>
+<td align="right">56.9</td>
+<td align="right">0.5</td>
+<td align="right">19.4</td>
+</tr>
+<tr>
+<td align="left">Alaska</td>
+<td align="left">House</td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">-4.5</td>
+<td align="right">56.9</td>
+<td align="right">0.5</td>
+<td align="right">19.4</td>
+</tr>
+<tr>
+<td align="left">Arizona</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">-6.2</td>
+<td align="right">54.6</td>
+<td align="right">4.8</td>
+<td align="right">5.7</td>
+</tr>
+<tr>
+<td align="left">Arkansas</td>
+<td align="left">Senate</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">-8.9</td>
+<td align="right">65.7</td>
+<td align="right">20.2</td>
+<td align="right">17.8</td>
+</tr>
+<tr>
+<td align="left">Arkansas</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-6.0</td>
+<td align="right">58.0</td>
+<td align="right">20.2</td>
+<td align="right">17.8</td>
+</tr>
+<tr>
+<td align="left">California</td>
+<td align="left">House</td>
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">-2.5</td>
+<td align="right">47.6</td>
+<td align="right">10.6</td>
+<td align="right">4.8</td>
+</tr>
+<tr>
+<td align="left">Colorado</td>
+<td align="left">Senate</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-3.7</td>
+<td align="right">44.4</td>
+<td align="right">8.3</td>
+<td align="right">24.9</td>
+</tr>
+<tr>
+<td align="left">Colorado</td>
+<td align="left">House</td>
+<td align="right">5</td>
+<td align="right">2</td>
+<td align="right">-5.7</td>
+<td align="right">54.8</td>
+<td align="right">8.3</td>
+<td align="right">24.9</td>
+</tr>
+<tr>
+<td align="left">Florida</td>
+<td align="left">Senate</td>
+<td align="right">17</td>
+<td align="right">1</td>
+<td align="right">-3.5</td>
+<td align="right">56.6</td>
+<td align="right">5.8</td>
+<td align="right">6.1</td>
+</tr>
+<tr>
+<td align="left">Florida</td>
+<td align="left">House</td>
+<td align="right">8</td>
+<td align="right">1</td>
+<td align="right">-6.4</td>
+<td align="right">56.4</td>
+<td align="right">5.8</td>
+<td align="right">6.1</td>
+</tr>
+<tr>
+<td align="left">Georgia</td>
+<td align="left">Senate</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td align="right">-6.0</td>
+<td align="right">51.1</td>
+<td align="right">16.2</td>
+<td align="right">6.4</td>
+</tr>
+<tr>
+<td align="left">Georgia</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">-12.3</td>
+<td align="right">63.0</td>
+<td align="right">16.2</td>
+<td align="right">6.4</td>
+</tr>
+<tr>
+<td align="left">Idaho</td>
+<td align="left">Senate</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">-8.8</td>
+<td align="right">68.8</td>
+<td align="right">4.1</td>
+<td align="right">25.4</td>
+</tr>
+<tr>
+<td align="left">Idaho</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">-5.2</td>
+<td align="right">68.4</td>
+<td align="right">4.1</td>
+<td align="right">25.4</td>
+</tr>
+<tr>
+<td align="left">Illinois</td>
+<td align="left">Senate</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0.0</td>
+<td align="right">44.4</td>
+<td align="right">11.3</td>
+<td align="right">26.2</td>
+</tr>
+<tr>
+<td align="left">Indiana</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-7.0</td>
+<td align="right">58.6</td>
+<td align="right">10.2</td>
+<td align="right">10.5</td>
+</tr>
+<tr>
+<td align="left">Iowa</td>
+<td align="left">Senate</td>
+<td align="right">16</td>
+<td align="right">0</td>
+<td align="right">-6.7</td>
+<td align="right">56.7</td>
+<td align="right">9.5</td>
+<td align="right">28.8</td>
+</tr>
+<tr>
+<td align="left">Iowa</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-6.6</td>
+<td align="right">55.1</td>
+<td align="right">9.5</td>
+<td align="right">28.8</td>
+</tr>
+<tr>
+<td align="left">Kansas</td>
+<td align="left">Senate</td>
+<td align="right">8</td>
+<td align="right">1</td>
+<td align="right">-10.2</td>
+<td align="right">58.2</td>
+<td align="right">8.2</td>
+<td align="right">15.3</td>
+</tr>
+<tr>
+<td align="left">Kansas</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-8.4</td>
+<td align="right">60.0</td>
+<td align="right">8.2</td>
+<td align="right">15.3</td>
+</tr>
+<tr>
+<td align="left">Kentucky</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">-11.1</td>
+<td align="right">57.7</td>
+<td align="right">7.7</td>
+<td align="right">9.6</td>
+</tr>
+<tr>
+<td align="left">Louisiana</td>
+<td align="left">Senate</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">-11.2</td>
+<td align="right">61.2</td>
+<td align="right">1.7</td>
+<td align="right">4.7</td>
+</tr>
+<tr>
+<td align="left">Maine</td>
+<td align="left">Senate</td>
+<td align="right">13</td>
+<td align="right">1</td>
+<td align="right">1.4</td>
+<td align="right">46.5</td>
+<td align="right">11.8</td>
+<td align="right">59.1</td>
+</tr>
+<tr>
+<td align="left">Maine</td>
+<td align="left">House</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">-4.9</td>
+<td align="right">46.8</td>
+<td align="right">11.8</td>
+<td align="right">59.1</td>
+</tr>
+<tr>
+<td align="left">Massachusetts</td>
+<td align="left">Senate</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">-2.4</td>
+<td align="right">37.0</td>
+<td align="right">7.2</td>
+<td align="right">16.1</td>
+</tr>
+<tr>
+<td align="left">Michigan</td>
+<td align="left">Senate</td>
+<td align="right">18</td>
+<td align="right">0</td>
+<td align="right">-2.9</td>
+<td align="right">50.7</td>
+<td align="right">5.8</td>
+<td align="right">29.3</td>
+</tr>
+<tr>
+<td align="left">Michigan</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">-6.1</td>
+<td align="right">39.8</td>
+<td align="right">5.8</td>
+<td align="right">29.3</td>
+</tr>
+<tr>
+<td align="left">Minnesota</td>
+<td align="left">Senate</td>
+<td align="right">9</td>
+<td align="right">0</td>
+<td align="right">-0.7</td>
+<td align="right">47.8</td>
+<td align="right">7.8</td>
+<td align="right">29.8</td>
+</tr>
+<tr>
+<td align="left">Minnesota</td>
+<td align="left">House</td>
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">-5.6</td>
+<td align="right">56.7</td>
+<td align="right">7.8</td>
+<td align="right">29.8</td>
+</tr>
+<tr>
+<td align="left">Mississippi</td>
+<td align="left">Senate</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-9.8</td>
+<td align="right">61.6</td>
+<td align="right">11.3</td>
+<td align="right">8.6</td>
+</tr>
+<tr>
+<td align="left">Missouri</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">-5.6</td>
+<td align="right">54.0</td>
+<td align="right">4.2</td>
+<td align="right">24.8</td>
+</tr>
+<tr>
+<td align="left">Montana</td>
+<td align="left">Senate</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td align="right">-5.8</td>
+<td align="right">60.3</td>
+<td align="right">1.8</td>
+<td align="right">79.9</td>
+</tr>
+<tr>
+<td align="left">Montana</td>
+<td align="left">House</td>
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">-8.9</td>
+<td align="right">60.6</td>
+<td align="right">1.8</td>
+<td align="right">79.9</td>
+</tr>
+<tr>
+<td align="left">Nebraska</td>
+<td align="left">Senate</td>
+<td align="right">14</td>
+<td align="right">1</td>
+<td align="right">-9.6</td>
+<td align="right">60.4</td>
+<td align="right">6.8</td>
+<td align="right">17.0</td>
+</tr>
+<tr>
+<td align="left">Nebraska</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">-5.3</td>
+<td align="right">52.1</td>
+<td align="right">6.8</td>
+<td align="right">17.0</td>
+</tr>
+<tr>
+<td align="left">Nevada</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-6.0</td>
+<td align="right">57.1</td>
+<td align="right">5.2</td>
+<td align="right">5.8</td>
+</tr>
+<tr>
+<td align="left">New Hampshire</td>
+<td align="left">Senate</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right">-2.3</td>
+<td align="right">48.6</td>
+<td align="right">9.4</td>
+<td align="right">16.2</td>
+</tr>
+<tr>
+<td align="left">New Hampshire</td>
+<td align="left">House</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">-4.9</td>
+<td align="right">48.6</td>
+<td align="right">9.4</td>
+<td align="right">16.2</td>
+</tr>
+<tr>
+<td align="left">New Jersey</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">-0.8</td>
+<td align="right">56.4</td>
+<td align="right">11.4</td>
+<td align="right">8.2</td>
+</tr>
+<tr>
+<td align="left">New York</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-9.3</td>
+<td align="right">60.4</td>
+<td align="right">7.3</td>
+<td align="right">11.1</td>
+</tr>
+<tr>
+<td align="left">North Carolina</td>
+<td align="left">Senate</td>
+<td align="right">9</td>
+<td align="right">0</td>
+<td align="right">-7.1</td>
+<td align="right">51.6</td>
+<td align="right">8.2</td>
+<td align="right">9.2</td>
+</tr>
+<tr>
+<td align="left">North Carolina</td>
+<td align="left">House</td>
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">-6.9</td>
+<td align="right">56.2</td>
+<td align="right">8.2</td>
+<td align="right">9.2</td>
+</tr>
+<tr>
+<td align="left">Ohio</td>
+<td align="left">Senate</td>
+<td align="right">18</td>
+<td align="right">1</td>
+<td align="right">-7.2</td>
+<td align="right">55.7</td>
+<td align="right">12.2</td>
+<td align="right">24.0</td>
+</tr>
+<tr>
+<td align="left">Ohio</td>
+<td align="left">House</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">-5.2</td>
+<td align="right">53.4</td>
+<td align="right">12.2</td>
+<td align="right">24.0</td>
+</tr>
+<tr>
+<td align="left">Pennsylvania</td>
+<td align="left">House</td>
+<td align="right">7</td>
+<td align="right">4</td>
+<td align="right">-4.2</td>
+<td align="right">52.1</td>
+<td align="right">16.4</td>
+<td align="right">14.5</td>
+</tr>
+<tr>
+<td align="left">Rhode Island</td>
+<td align="left">Senate</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">-9.5</td>
+<td align="right">42.9</td>
+<td align="right">2.8</td>
+<td align="right">13.3</td>
+</tr>
+<tr>
+<td align="left">Rhode Island</td>
+<td align="left">House</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">-3.7</td>
+<td align="right">42.6</td>
+<td align="right">2.8</td>
+<td align="right">13.3</td>
+</tr>
+<tr>
+<td align="left">South Carolina</td>
+<td align="left">Senate</td>
+<td align="right">9</td>
+<td align="right">0</td>
+<td align="right">-9.1</td>
+<td align="right">59.1</td>
+<td align="right">8.3</td>
+<td align="right">8.1</td>
+</tr>
+<tr>
+<td align="left">South Carolina</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-7.7</td>
+<td align="right">56.6</td>
+<td align="right">8.3</td>
+<td align="right">8.1</td>
+</tr>
+<tr>
+<td align="left">South Dakota</td>
+<td align="left">Senate</td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">-9.4</td>
+<td align="right">65.0</td>
+<td align="right">7.9</td>
+<td align="right">41.4</td>
+</tr>
+<tr>
+<td align="left">South Dakota</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0.3</td>
+<td align="right">65.0</td>
+<td align="right">7.9</td>
+<td align="right">41.4</td>
+</tr>
+<tr>
+<td align="left">Texas</td>
+<td align="left">Senate</td>
+<td align="right">30</td>
+<td align="right">0</td>
+<td align="right">-8.9</td>
+<td align="right">56.9</td>
+<td align="right">4.0</td>
+<td align="right">8.1</td>
+</tr>
+<tr>
+<td align="left">Texas</td>
+<td align="left">House</td>
+<td align="right">9</td>
+<td align="right">1</td>
+<td align="right">-8.8</td>
+<td align="right">57.0</td>
+<td align="right">4.0</td>
+<td align="right">8.1</td>
+</tr>
+<tr>
+<td align="left">Virginia</td>
+<td align="left">House</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">-3.0</td>
+<td align="right">52.5</td>
+<td align="right">11.5</td>
+<td align="right">10.1</td>
+</tr>
+<tr>
+<td align="left">Washington</td>
+<td align="left">House</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-2.3</td>
+<td align="right">51.7</td>
+<td align="right">8.3</td>
+<td align="right">19.0</td>
+</tr>
+</tbody>
+</table>
+<div class="footnotes footnotes-end-of-document">
+<hr />
+<ol>
+<li id="fn1"><p><em>The New York Times</em>, 2026 election polls, downloaded as CSV files: <a href="https://www.nytimes.com/newsgraphics/polls/senate.csv">Senate</a> and <a href="https://www.nytimes.com/newsgraphics/polls/house.csv">House</a>.<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p>Wikipedia, <a href="https://en.wikipedia.org/wiki/2024_United_States_presidential_election">“2024 United States presidential election”</a>, results by state.<a href="#fnref2" class="footnote-back">↩︎</a></p></li>
+<li id="fn3"><p><em>The Downballot</em>, <a href="https://www.the-downballot.com/p/the-downballots-calculations-of-presidential">“The Downballot’s calculations of presidential results by congressional district”</a>.<a href="#fnref3" class="footnote-back">↩︎</a></p></li>
+<li id="fn4"><p>Statistics Canada, <a href="https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde">“Canadian International Merchandise Trade Web Application (CIMT), 2023–2026”</a>, Open Government Portal.<a href="#fnref4" class="footnote-back">↩︎</a></p></li>
+<li id="fn5"><p>CBC News, <a href="https://www.cbc.ca/news/canada/canada-states-hurt-tariffs-9.7321614">“How will each state be affected by Canada’s tariff retaliation?”</a><a href="#fnref5" class="footnote-back">↩︎</a></p></li>
+<li id="fn6"><p>U.S. Census Bureau data via the International Trade Administration, <a href="https://www.trade.gov/data-visualization/tradestats-express-trade-partner-state">“TradeStats Express: Trade by Partner by State”</a>, annual 2025, all merchandise.<a href="#fnref6" class="footnote-back">↩︎</a></p></li>
+<li id="fn7"><p>Abramowitz, Alan I. “Name Familiarity, Reputation, and the Incumbency Effect in a Congressional Election.” Western Political Quarterly 28, no. 4 (1975): 668–84. <a href="https://doi.org/10.1177/106591297502800405">https://doi.org/10.1177/106591297502800405</a>.<a href="#fnref7" class="footnote-back">↩︎</a></p></li>
+<li id="fn8"><p>Grossmann, Matt, and Christopher Wlezien. “A Thermostatic Model of Congressional Elections.” American Politics Research 52, no. 4 (2024): 355–66. <a href="https://doi.org/10.1177/1532673X241253813">https://doi.org/10.1177/1532673X241253813</a>.<a href="#fnref8" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+</body>
+</html>

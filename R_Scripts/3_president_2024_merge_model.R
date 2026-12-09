@@ -17,8 +17,8 @@
 #   4. lm(rep_diff ~ tariffedPercent + incumbent), Senate vs. House,
 #      SEs clustered by state.
 #
-# INPUT   Data/nyt_state_vote_intention_2026.csv   (script 2)
-#         Data/nyt_house_polls_2026.csv            (script 2)
+# INPUT   Data/nyt_state_vote_intention_2026.csv   (script 2, sourced below)
+#         Data/nyt_house_polls_2026.csv            (script 2, sourced below)
 #         Data/tariffedImportsByState.csv
 #         Data/state_trade_with_canada_2025_50states.xlsx
 # OUTPUT  Data/president_2024_rep_by_state.csv
@@ -36,6 +36,10 @@ suppressMessages({
   library(modelsummary); library(tinytable)
 })
 here::i_am("R_Scripts/3_president_2024_merge_model.R")   # root = project, not R_Scripts/
+
+# Re-download the NYT polls first, so the poll CSVs read in step 3
+# are always current.
+source(here("R_Scripts", "2_ingest_nyt_polls.R"))
 
 # --- 1. 2024 presidential results by state --------------------------
 PRES_URL <- "https://en.wikipedia.org/wiki/2024_United_States_presidential_election"
@@ -291,7 +295,10 @@ exposure_models <- post |>
  select(chamber, state, rep_diff, incumbent, rep_2party_2024, tariffedPercent, canada_share_total_trade) |>
  pivot_longer(cols=c(tariffedPercent,canada_share_total_trade)) |>
  nest(data=c(rep_diff, incumbent, rep_2party_2024, value, state)) |>
-  mutate(model=map(data, ~lm(rep_diff~value+incumbent+rep_2party_2024, data=.x)))
+  # value is renamed back to its measure (tariffedPercent or
+  # canada_share_total_trade) so each measure gets its own table row
+  mutate(model=map2(data, name, ~lm(reformulate(c(.y, "incumbent", "rep_2party_2024"), "rep_diff"),
+                                    data=setNames(.x, sub("^value$", .y, names(.x))))))
 
 # Four columns (Senate tariffs, Senate Canada, House tariffs, House
 # Canada) under a two-column "Senate" header and a two-column "House"
@@ -300,15 +307,15 @@ exposure_models <- exposure_models |>
   mutate(chamber = factor(chamber, levels = c("Senate", "House"))) |>
   arrange(chamber, name != "tariffedPercent")    # tariffs first in each chamber
 
-exposure_tbl <- modelsummary(setNames(exposure_models$model,
-                      paste0(recode(exposure_models$name,
-                                    tariffedPercent          = "Counter-tariff exposure",
-                                    canada_share_total_trade = "Canada share of trade"),
-                             c("", " ")[as.integer(exposure_models$chamber)])),  # names must be unique
+# One row per exposure measure; each is blank in the models that
+# don't include it. coef_map also sets the row order.
+exposure_tbl <- modelsummary(setNames(exposure_models$model, sprintf("Model %d", 1:4)),
              stars=T, fmt=2, vcov = ~state,
-             coef_rename = c("value"        = "Exposure (%)",
-                             "incumbentyes" = "Republican incumbent",
-                             "rep_2party_2024" = "Trump 2024 two-party share (%)"),
+             coef_map = c("tariffedPercent"          = "Exposure to Retaliatory Tariffs (%)",
+                          "canada_share_total_trade" = "Exposure to Canadian Trade (%)",
+                          "incumbentyes"             = "Republican incumbent",
+                          "rep_2party_2024"          = "Trump 2024 two-party share (%)",
+                          "(Intercept)"              = "Constant"),
              gof_map = c("nobs", "r.squared", "adj.r.squared")) |>
   group_tt(j = list("Senate" = 2:3, "House" = 4:5))
 
@@ -316,5 +323,9 @@ exposure_tbl
 # Grouped headers are added after modelsummary(), so save the finished
 # table rather than passing output= (which would save it without them).
 save_tt(exposure_tbl, here("Output", "model_summary.html"), overwrite = TRUE)
+# PNG for WordPress (pasted tables lose formatting); tinytable takes a
+# screenshot of the HTML table with webshot2, which needs Chrome.
+save_tt(exposure_tbl, here("Output", "model_summary.png"), overwrite = TRUE)
+
 
 

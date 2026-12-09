@@ -2,13 +2,18 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Simon J. Kiss">
+<meta name="author" content="Jenny Qu">
 
-<title>Has The US-Canada Trade Conflict Influence The US Midterms</title>
+<title>Has The US-Canada Trade Conflict Influenced The US Midterms?</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -26,15 +31,28 @@ ul.task-list li input[type="checkbox"] {
 <script src="us_canada_trade_conflict_files/libs/clipboard/clipboard.min.js"></script>
 <script src="us_canada_trade_conflict_files/libs/quarto-html/quarto.js" type="module"></script>
 <script src="us_canada_trade_conflict_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="us_canada_trade_conflict_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="us_canada_trade_conflict_files/libs/quarto-html/popper.min.js"></script>
 <script src="us_canada_trade_conflict_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="us_canada_trade_conflict_files/libs/quarto-html/anchor.min.js"></script>
 <link href="us_canada_trade_conflict_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="us_canada_trade_conflict_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="us_canada_trade_conflict_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="us_canada_trade_conflict_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="us_canada_trade_conflict_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="us_canada_trade_conflict_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="us_canada_trade_conflict_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="us_canada_trade_conflict_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="us_canada_trade_conflict_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="us_canada_trade_conflict_files/libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="us_canada_trade_conflict_files/libs/datatables-binding-0.34.0/datatables.js"></script>
+<script src="us_canada_trade_conflict_files/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="us_canada_trade_conflict_files/libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="us_canada_trade_conflict_files/libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="us_canada_trade_conflict_files/libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="us_canada_trade_conflict_files/libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="us_canada_trade_conflict_files/libs/nouislider-7.0.10/jquery.nouislider.min.js"></script>
+<link href="us_canada_trade_conflict_files/libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="us_canada_trade_conflict_files/libs/selectize-0.12.0/selectize.min.js"></script>
+<link href="us_canada_trade_conflict_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="us_canada_trade_conflict_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
 
 
 </head>
@@ -47,13 +65,20 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Has The US-Canada Trade Conflict Influence The US Midterms</h1>
+<h1 class="title">Has The US-Canada Trade Conflict Influenced The US Midterms?</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Simon J. Kiss </p>
+             <p>Jenny Qu </p>
+          </div>
+  </div>
     
   
     
@@ -64,464 +89,241 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Canada and the United States have been locked in a bitter conflict since Donald Trump took office in January 2025. Affairs escalated this summer when the US government threatened AMOUNT of tariffs on a range of Canadian exports, despite being covered under the Canada-US-Mexico free trade agreement.</p>
-<p>In response, the government of Canada levied the same amount of retaliatory tariffs on American exports to Canada, coming into effect on September 8th, 2026. It is no coincidence that this trade conflict erupted just before the vital midterm elections scheduled for this Tuesday, November 3rd. On the one hand, presumably President Trump was hoping to secure some kind of diplomatic victory in the lead-up to the midterms, while presumably the government of Canada was hoping to hurt Republican chances in the midterms in order to incentivize the administration to back down.</p>
-<p>Much thought will have gone into which goods to tariff with what consequences. The <a href="https://www.cbc.ca/news/canada/canada-states-hurt-tariffs-9.7321614">CBC reported</a> the distribution of the effects of Canada’s retaliatory tariffs by state. Some states’ exports will be hurt by Canadian tariffs, while other states will hardly notice.</p>
-<p>Is there any evidence, however, that these tariffs have actually affected the midterm election results.</p>
+<p>In response, the government of Canada levied the same amount of retaliatory tariffs on American exports to Canada, coming into effect on September 8th, 2026. It is no coincidence that this trade conflict erupted just before the vital midterm elections scheduled for this Tuesday, November 3rd. On the one hand, presumably President Trump was hoping to secure some kind of trade and diplomatic victory in the lead-up to the midterms where he could argue that he was successfully punishing Canada for stealing American manufacturing jobs. On the other side, presumably the government of Canada was hoping to hurt Republican chances in the midterms in order to incentivize the administration to back down.</p>
+<p>Canadian diplomats will have given much thought into which goods to tariff with what consequences. Canadian trade is highly variable across the United States. In some places like Michigan, it is <em>really</em> important; in places like Texas, it barely registers. <a href="#tbl-descriptives" class="quarto-xref">Table&nbsp;1</a>, below, shows Canada’s share of each state’s trade.</p>
+<p>Moreover, not all states are electing senators in this cycle, and of those states that are, not all are actually competitive races where a sudden escalation in the trade conflict with an important trade partner might resonate with voters.</p>
+<p>After Canada announced its retaliatory tariffs, the <a href="https://www.cbc.ca/news/canada/canada-states-hurt-tariffs-9.7321614">CBC</a> tried to document the distribution of the effects of Canada’s retaliatory tariffs by state. Some states’ exports will be hurt by Canadian tariffs, while other states will hardly notice.</p>
+<p>Anecdotally, it appears that there might be some reason to think that the international trade conflict might be having some effect. The Republican candidate for the Senate seat in Michigan, Mike Rogers, <a href="https://www.youtube.com/watch?v=klJOCnlziU4">ran an ad</a> denouncing the tariffs, praising Labatt’s beer in October and then doubled down again <a href="https://www.cbsnews.com/news/abdul-el-sayed-mike-rogers-michigan-senate-60-minutes-transcript/">in a last minute interview</a> with 60 Minutes.</p>
+<p>However, that is one race. We wanted to investigate whether or not there was any evidence as to whether or not Canada’s retaliatory tariffs of September 8th <em>specifically</em> or whether the US-Canada trade conflict in <em>general</em> had any discernible effect on the election thus far.</p>
+<p>The TL;DR summary of what we did is that there is <em>no discernible effect of Canada-US trade or the Canadian retaliatory tariffs on observed Republican support in polls from October to today</em>. But it is a more complicated analysis than one might think. Here’s how we did it.</p>
+</section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
-<p><strong>Polls.</strong> Our polls come from the <em>New York Times</em> polling database, which collects publicly released polls for the 2026 Senate, House and governor races.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> We keep general-election polls for U.S. Senate races and for individual U.S. House districts. For each poll we take the Republican candidate’s two-party share: the Republican’s support divided by the combined support for the Republican and the leading opponent. This removes undecided respondents, who appear in polls but not in election results.</p>
-<p><strong>Presidential vote.</strong> Our benchmark is Donald Trump’s 2024 two-party share of the vote. For Senate polls we use the statewide result, taken from Wikipedia’s state-by-state results table.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> For House polls we use the result in that congressional district, on the district lines used in 2026, from <em>The Downballot</em>’s district-level calculations.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Our outcome is the gap between the two: the Republican’s 2026 poll share minus Trump’s 2024 share in the same state or district. A negative number means Republicans are polling behind Trump’s 2024 result.</p>
-<p><strong>Trade.</strong> We measure each state’s trade ties to Canada in two ways.</p>
-<ul>
-<li><strong>Counter-tariff exposure</strong> is the share of a state’s goods shipped to Canada that are on Canada’s retaliatory tariff list. It divides the value of a state’s exports to Canada that face the counter-tariffs by the value of all its exports to Canada. We built it from Statistics Canada’s merchandise trade data, which record Canada’s imports by the U.S. state they come from, in Canadian dollars.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> This follows the approach the CBC used to rank states, and it gives the same ranking: Arkansas (20.2%) and Wisconsin (16.9%) have the largest shares of their exports to Canada hit, while Ohio, Illinois and Pennsylvania have the largest dollar amounts.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></li>
-<li><strong>Canada’s share of overall trade</strong> is how much of a state’s total goods trade is with Canada, whether or not those goods face counter-tariffs. It adds a state’s exports to Canada and imports from Canada, and divides by its exports to and imports from the whole world. These figures are 2025 U.S. Census Bureau data from the International Trade Administration’s TradeStats Express.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></li>
-</ul>
-<p>The two measures answer different questions. Counter-tariff exposure asks how much of what a state sells to Canada is now taxed, so it captures the deliberate targeting of Canada’s tariff list. Canada’s share of overall trade asks how much a state depends on Canada at all. A state can trade heavily with Canada but face little exposure if its main exports were left off the list, or trade little with Canada but have most of that trade hit. Both measures are at the state level, so every House district in a state gets its state’s values.</p>
+<p>To construct our dependent variable, we started with the support for the Republican candidate in US Senate elections and congressional districts registered in polls contained in the <em>New York Times</em> polling database, which collects publicly released polls for the 2026 Senate and House races.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> For each poll we take the Republican candidate’s two-party share: the Republican’s support divided by the combined support for the Republican and the leading opponent. This removes undecided respondents, who appear in polls but not in election results. Note that we only included polls from October 1st onward on the grounds that any kind of impact of retaliatory tariffs announced on September 8th might have taken some time to register on voters’ radar.</p>
+<p>Then, to put this level of Republican support in some kind of context, we subtracted the vote for Donald Trump in that state for Senate polls or that congressional district in the 2024 US election race. For Senate polls we use the statewide result, taken from Wikipedia’s state-by-state results table.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> For polls of congressional election campaigns it is a little bit trickier as there has been redistricting in many states between 2024 and 2026. That makes it impossible to compare poll results for congressional campaigns today against vote results in 2024 in districts that have changed or no longer exist. So, for House polls we use the result in that congressional district, on the district lines used in 2026, from <em>The Downballot</em>’s district-level calculations.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Our outcome is the gap between the two: the Republican’s 2026 poll share minus Trump’s 2024 share in the same state or district. A negative number means Republicans are polling behind Trump’s 2024 result, and a positive number indicates that the Republican candidate is doing better.</p>
+<p>Then, we measure each state’s trade ties to Canada in two ways, building on two different ways of thinking about how the current conflict might impact the election. On the one hand, it’s interesting to think about whether voters might now be concerned about lower exports to Canada for goods that are now subjected to Canadian retaliatory tariffs. This might affect workers in firms faced with a loss of customers. So, we gathered each state’s exposure to the Canadian retaliatory tariffs from a CBC news story. It is the share of a state’s goods shipped to Canada that are on Canada’s retaliatory tariff list. It divides the value of a state’s exports to Canada that face the counter-tariffs by the value of all its exports to Canada. It was built from Statistics Canada’s merchandise trade data, which record Canada’s imports by the U.S. state they come from, in Canadian dollars.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Arkansas (20.2%) and Wisconsin (16.9%) have the largest shares of their exports to Canada hit, while Ohio, Illinois and Pennsylvania have the largest dollar amounts.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>However, maybe the trade conflict works in a more generalized way. After all, American tariffs on Canadian goods coming into the US might not just affect workers in firms that use those goods as inputs, but it might affect consumers overall as the US tariffs put upward pressure on prices and, in general, jeopardize good will with an important trading partner. So we measured Canada’s share of overall trade as how much of a state’s total goods trade (import or export) is with Canada. It adds a state’s exports to Canada and imports from Canada, and divides by its exports to and imports from the whole world. These figures are 2025 U.S. Census Bureau data from the International Trade Administration’s TradeStats Express.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p><a href="#tbl-descriptives" class="quarto-xref">Table&nbsp;1</a> summarizes these variables by state.</p>
 <div class="cell">
-<div id="tbl-trade" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-descriptives" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-trade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Canada trade measures for each state in the polling data (%)
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-descriptives-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Republican poll performance against Trump 2024, by state and chamber
 </figcaption>
-<div aria-describedby="tbl-trade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-descriptives-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 15%">
-<col style="width: 8%">
-<col style="width: 8%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 17%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">State</th>
-<th style="text-align: right;">Senate polls</th>
-<th style="text-align: right;">House polls</th>
-<th style="text-align: right;">Counter-tariff exposure</th>
-<th style="text-align: right;">Canada share of exports</th>
-<th style="text-align: right;">Canada share of imports</th>
-<th style="text-align: right;">Canada share of all trade</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Arkansas</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">20.2</td>
-<td style="text-align: right;">19.6</td>
-<td style="text-align: right;">16.0</td>
-<td style="text-align: right;">17.8</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Wisconsin</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">16.9</td>
-<td style="text-align: right;">27.9</td>
-<td style="text-align: right;">15.6</td>
-<td style="text-align: right;">20.9</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Oklahoma</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">16.6</td>
-<td style="text-align: right;">22.3</td>
-<td style="text-align: right;">45.9</td>
-<td style="text-align: right;">38.7</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Vermont</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">16.6</td>
-<td style="text-align: right;">30.9</td>
-<td style="text-align: right;">70.0</td>
-<td style="text-align: right;">56.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Pennsylvania</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">16.4</td>
-<td style="text-align: right;">26.7</td>
-<td style="text-align: right;">9.8</td>
-<td style="text-align: right;">14.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Georgia</td>
-<td style="text-align: right;">54</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">16.2</td>
-<td style="text-align: right;">11.4</td>
-<td style="text-align: right;">4.4</td>
-<td style="text-align: right;">6.4</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Ohio</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">12.2</td>
-<td style="text-align: right;">32.3</td>
-<td style="text-align: right;">18.7</td>
-<td style="text-align: right;">24.0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Maryland</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">12.0</td>
-<td style="text-align: right;">13.2</td>
-<td style="text-align: right;">6.8</td>
-<td style="text-align: right;">8.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Maine</td>
-<td style="text-align: right;">74</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">11.8</td>
-<td style="text-align: right;">41.2</td>
-<td style="text-align: right;">68.7</td>
-<td style="text-align: right;">59.1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Virginia</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">11.5</td>
-<td style="text-align: right;">15.5</td>
-<td style="text-align: right;">7.7</td>
-<td style="text-align: right;">10.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">New Jersey</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">11.4</td>
-<td style="text-align: right;">16.8</td>
-<td style="text-align: right;">5.6</td>
-<td style="text-align: right;">8.2</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Mississippi</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">11.3</td>
-<td style="text-align: right;">12.8</td>
-<td style="text-align: right;">6.0</td>
-<td style="text-align: right;">8.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Illinois</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">11.3</td>
-<td style="text-align: right;">22.6</td>
-<td style="text-align: right;">27.6</td>
-<td style="text-align: right;">26.2</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">California</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">10.6</td>
-<td style="text-align: right;">9.0</td>
-<td style="text-align: right;">3.2</td>
-<td style="text-align: right;">4.8</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Alabama</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">10.2</td>
-<td style="text-align: right;">18.2</td>
-<td style="text-align: right;">9.5</td>
-<td style="text-align: right;">13.0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Indiana</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">10.2</td>
-<td style="text-align: right;">18.8</td>
-<td style="text-align: right;">6.8</td>
-<td style="text-align: right;">10.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">New Mexico</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">10.1</td>
-<td style="text-align: right;">1.3</td>
-<td style="text-align: right;">4.8</td>
-<td style="text-align: right;">2.8</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Tennessee</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">10.0</td>
-<td style="text-align: right;">17.3</td>
-<td style="text-align: right;">4.1</td>
-<td style="text-align: right;">7.2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Iowa</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">9.5</td>
-<td style="text-align: right;">30.4</td>
-<td style="text-align: right;">26.6</td>
-<td style="text-align: right;">28.8</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Utah</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">9.4</td>
-<td style="text-align: right;">6.8</td>
-<td style="text-align: right;">20.0</td>
-<td style="text-align: right;">14.2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">New Hampshire</td>
-<td style="text-align: right;">51</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">9.4</td>
-<td style="text-align: right;">11.9</td>
-<td style="text-align: right;">19.2</td>
-<td style="text-align: right;">16.2</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Colorado</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">8.3</td>
-<td style="text-align: right;">14.1</td>
-<td style="text-align: right;">32.5</td>
-<td style="text-align: right;">24.9</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Washington</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">8.3</td>
-<td style="text-align: right;">10.9</td>
-<td style="text-align: right;">28.6</td>
-<td style="text-align: right;">19.0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">South Carolina</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">8.3</td>
-<td style="text-align: right;">10.6</td>
-<td style="text-align: right;">6.4</td>
-<td style="text-align: right;">8.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Kansas</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">8.2</td>
-<td style="text-align: right;">16.4</td>
-<td style="text-align: right;">14.2</td>
-<td style="text-align: right;">15.3</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">North Carolina</td>
-<td style="text-align: right;">65</td>
-<td style="text-align: right;">24</td>
-<td style="text-align: right;">8.2</td>
-<td style="text-align: right;">19.9</td>
-<td style="text-align: right;">4.5</td>
-<td style="text-align: right;">9.2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">South Dakota</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">7.9</td>
-<td style="text-align: right;">45.9</td>
-<td style="text-align: right;">36.0</td>
-<td style="text-align: right;">41.4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Minnesota</td>
-<td style="text-align: right;">24</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">7.8</td>
-<td style="text-align: right;">23.9</td>
-<td style="text-align: right;">33.5</td>
-<td style="text-align: right;">29.8</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Kentucky</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">7.7</td>
-<td style="text-align: right;">18.2</td>
-<td style="text-align: right;">5.0</td>
-<td style="text-align: right;">9.6</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Connecticut</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">7.4</td>
-<td style="text-align: right;">12.4</td>
-<td style="text-align: right;">23.8</td>
-<td style="text-align: right;">18.9</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">New York</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">7.3</td>
-<td style="text-align: right;">12.6</td>
-<td style="text-align: right;">9.9</td>
-<td style="text-align: right;">11.1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Massachusetts</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">7.2</td>
-<td style="text-align: right;">8.1</td>
-<td style="text-align: right;">23.3</td>
-<td style="text-align: right;">16.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Nebraska</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">6.8</td>
-<td style="text-align: right;">19.8</td>
-<td style="text-align: right;">14.3</td>
-<td style="text-align: right;">17.0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Michigan</td>
-<td style="text-align: right;">101</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">5.8</td>
-<td style="text-align: right;">38.5</td>
-<td style="text-align: right;">26.0</td>
-<td style="text-align: right;">29.3</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Florida</td>
-<td style="text-align: right;">38</td>
-<td style="text-align: right;">36</td>
-<td style="text-align: right;">5.8</td>
-<td style="text-align: right;">7.1</td>
-<td style="text-align: right;">5.4</td>
-<td style="text-align: right;">6.1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Nevada</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">5.2</td>
-<td style="text-align: right;">13.0</td>
-<td style="text-align: right;">3.3</td>
-<td style="text-align: right;">5.8</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Arizona</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">4.8</td>
-<td style="text-align: right;">6.8</td>
-<td style="text-align: right;">4.8</td>
-<td style="text-align: right;">5.7</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Missouri</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">4.2</td>
-<td style="text-align: right;">34.1</td>
-<td style="text-align: right;">16.4</td>
-<td style="text-align: right;">24.8</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Idaho</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">4.1</td>
-<td style="text-align: right;">38.6</td>
-<td style="text-align: right;">16.9</td>
-<td style="text-align: right;">25.4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Texas</td>
-<td style="text-align: right;">116</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">4.0</td>
-<td style="text-align: right;">7.8</td>
-<td style="text-align: right;">8.4</td>
-<td style="text-align: right;">8.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Rhode Island</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">2.8</td>
-<td style="text-align: right;">14.3</td>
-<td style="text-align: right;">13.0</td>
-<td style="text-align: right;">13.3</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Montana</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">1.8</td>
-<td style="text-align: right;">46.5</td>
-<td style="text-align: right;">91.4</td>
-<td style="text-align: right;">79.9</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Louisiana</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1.7</td>
-<td style="text-align: right;">3.5</td>
-<td style="text-align: right;">8.0</td>
-<td style="text-align: right;">4.7</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Alaska</td>
-<td style="text-align: right;">29</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">9.5</td>
-<td style="text-align: right;">40.7</td>
-<td style="text-align: right;">19.4</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Average across states</td>
-<td style="text-align: right;">839</td>
-<td style="text-align: right;">430</td>
-<td style="text-align: right;">9.0</td>
-<td style="text-align: right;">19.1</td>
-<td style="text-align: right;">19.6</td>
-<td style="text-align: right;">19.1</td>
-</tr>
-</tbody>
-</table>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-3b6c94951acda8b99628" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-3b6c94951acda8b99628">{"x":{"filter":"top","vertical":false,"filterHTML":"<tr>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"1\" data-max=\"30\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0\" data-max=\"4\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"-12.275\" data-max=\"1.43461538461539\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"37.04\" data-max=\"68.76\" data-scale=\"14\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0.5\" data-max=\"20.18\" data-scale=\"2\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"4.69\" data-max=\"79.91\" data-scale=\"2\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n<\/tr>","data":[["Alabama","Alabama","Alaska","Alaska","Arizona","Arkansas","Arkansas","California","Colorado","Colorado","Florida","Florida","Georgia","Georgia","Idaho","Idaho","Illinois","Indiana","Iowa","Iowa","Kansas","Kansas","Kentucky","Louisiana","Maine","Maine","Massachusetts","Michigan","Michigan","Minnesota","Minnesota","Mississippi","Missouri","Montana","Montana","Nebraska","Nebraska","Nevada","New Hampshire","New Hampshire","New Jersey","New York","North Carolina","North Carolina","Ohio","Ohio","Pennsylvania","Rhode Island","Rhode Island","South Carolina","South Carolina","South Dakota","South Dakota","Texas","Texas","Virginia","Washington"],["Senate","House","Senate","House","House","Senate","House","House","Senate","House","Senate","House","Senate","House","Senate","House","Senate","House","Senate","House","Senate","House","House","Senate","Senate","House","Senate","Senate","House","Senate","House","Senate","House","Senate","House","Senate","House","House","Senate","House","House","House","Senate","House","Senate","House","House","Senate","House","Senate","House","Senate","House","Senate","House","House","House"],[3,2,7,3,2,2,1,4,1,5,16,8,5,2,2,2,1,1,16,1,8,1,2,2,13,3,4,18,2,9,4,1,2,5,4,14,2,1,7,4,1,1,9,4,18,3,7,2,4,9,1,6,1,30,9,2,1],[0,0,1,1,1,1,1,1,0,2,1,1,0,2,1,2,0,1,0,0,1,1,0,0,1,0,0,0,1,0,1,1,1,0,1,1,1,0,0,0,1,0,0,1,1,2,4,0,0,0,0,1,0,0,1,1,0],[-7.1,-4.859999999999999,-7.835714285714285,-4.52,-6.24,-8.940000000000001,-5.96,-2.4525,-3.73,-5.682,-3.56875,-6.43375,-5.984,-12.275,-8.795,-5.234999999999999,-0.03,-7.04,-6.680625,-6.61,-10.2475,-8.449999999999999,-11.11,-11.18,1.434615384615385,-4.92,-2.4125,-2.918333333333333,-6.07,-0.6688888888888889,-5.615,-9.76,-5.585,-5.77,-8.9025,-9.567142857142857,-5.27,-6.02,-2.308571428571429,-4.9075,-0.8100000000000001,-9.27,-7.097777777777778,-6.905,-7.151666666666666,-5.193333333333333,-4.241428571428571,-9.49,-3.705,-9.054444444444444,-7.69,-9.43,0.26,-8.906666666666666,-8.793333333333333,-3.035,-2.26],[65.44,57.23,56.85,56.85,54.565,65.67,57.96,47.63333333333333,44.35,54.83,56.61,56.386,51.1,63.045,68.76000000000001,68.44,44.43,58.56,56.72,55.06,58.21,60.03,57.66,61.18,46.46,46.79,37.04,50.72,39.825,47.83,56.695,61.57,54.02,60.29,60.605,60.42,52.135,57.13,48.59,48.59,56.37,60.38,51.63,56.21333333333333,55.66,53.43333333333334,52.0975,42.92,42.6,59.06,56.6,64.95,64.95,56.94,57.01666666666667,52.5,51.7],[10.22,10.22,0.5,0.5,4.85,20.18,20.18,10.63,8.300000000000001,8.300000000000001,5.78,5.78,16.17,16.17,4.08,4.08,11.3,10.18,9.539999999999999,9.539999999999999,8.23,8.23,7.68,1.66,11.84,11.84,7.24,5.83,5.83,7.84,7.84,11.32,4.22,1.75,1.75,6.8,6.8,5.22,9.359999999999999,9.359999999999999,11.44,7.27,8.23,8.23,12.22,12.22,16.35,2.83,2.83,8.279999999999999,8.279999999999999,7.92,7.92,4.05,4.05,11.47,8.300000000000001],[13.01,13.01,19.45,19.45,5.68,17.77,17.77,4.8,24.89,24.89,6.08,6.08,6.38,6.38,25.44,25.44,26.25,10.49,28.77,28.77,15.29,15.29,9.630000000000001,4.69,59.14,59.14,16.07,29.29,29.29,29.81,29.81,8.619999999999999,24.8,79.90000000000001,79.90000000000001,17.01,17.01,5.83,16.19,16.19,8.19,11.08,9.15,9.15,24.05,24.05,14.52,13.35,13.35,8.109999999999999,8.109999999999999,41.41,41.41,8.050000000000001,8.050000000000001,10.05,19]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>State<\/th>\n      <th>Chamber<\/th>\n      <th>Polls<\/th>\n      <th>Republican incumbents<\/th>\n      <th>Mean R poll minus Trump 2024<\/th>\n      <th>Mean Trump 2024 two-party share (%)<\/th>\n      <th>Counter-tariff exposure (%)<\/th>\n      <th>Canada share of all trade (%)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":20,"columnDefs":[{"targets":4,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \",\", \".\", null);\n  }"},{"targets":5,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \",\", \".\", null);\n  }"},{"targets":6,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \",\", \".\", null);\n  }"},{"targets":7,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \",\", \".\", null);\n  }"},{"className":"dt-right","targets":[2,3,4,5,6,7]},{"name":"State","targets":0},{"name":"Chamber","targets":1},{"name":"Polls","targets":2},{"name":"Republican incumbents","targets":3},{"name":"Mean R poll minus Trump 2024","targets":4},{"name":"Mean Trump 2024 two-party share (%)","targets":5},{"name":"Counter-tariff exposure (%)","targets":6},{"name":"Canada share of all trade (%)","targets":7}],"order":[],"autoWidth":false,"orderClasses":false,"orderCellsTop":true,"lengthMenu":[10,20,25,50,100]}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.columnDefs.3.render"],"jsHooks":[]}</script>
 </div>
 </div>
 </figure>
 </div>
 </div>
-<p>RESULTS Generate a table of descriptive statistics for the data sets.</p>
-<p>CONCLUSION Summarize the conclusion, story of null finding .</p>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>The basic formal analysis is based on regressing the Republican performance in polls (relative to 2024) on the share of Canada trade (measured in two ways) with two control variables. The first is whether or not the poll is for a campaign where the Republican is an incumbent and the second is the <em>level</em> of support that the Republican received in the state or the House district in 2024. The first is included as incumbency is a massive predictor of electoral support in midterm elections.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> The second is included because we are <em>not</em> measuring the effect of the US-Canada trade conflict on the level of support expressed by a Republican in a poll. We are measuring the effect of the conflict on the <em>difference</em> between what the Republicans received in the same jurisdiction in 2024 and what is being expressed in polls today. The former strategy would compare, for example, a level of support of 52% for the Republican Senate candidate in Florida with a 44% level of support for a Republican Senate candidate in California. It is more informative to measure how that 52% support in Florida compares with 2024 with how that 44% level of support compares with 2024 in California. But if the Republicans had high levels of support in a state in 2024, then <em>by definition</em>, they have a higher probability of losing support in this cycle, this necessitates including the 2024 baseline as a control variable.</p>
+<div class="cell">
+<div id="tbl-model-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Republican support in 2026 polls as a function of state exposure to trade, candidate incumbency and support for Trump in 2024
+</figcaption>
+<div aria-describedby="tbl-model-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_klqdmibatx1lfdhbelpl = TinyTable.createTableFunctions("tinytable_klqdmibatx1lfdhbelpl");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '-1', j: 5 } ], css_id: 'tinytable_css_hhn9tfij0iqj91xnryr0',}, 
+          { positions: [ { i: '-1', j: 3 } ], css_id: 'tinytable_css_bh338cdh32w7pg01rlho',}, 
+          { positions: [ { i: '13', j: 2 }, { i: '13', j: 3 }, { i: '13', j: 4 }, { i: '13', j: 5 } ], css_id: 'tinytable_css_27177w3915t9456sb4mt',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '11', j: 5 }, { i: '12', j: 5 } ], css_id: 'tinytable_css_4zhhqgf0bor5lrn6nzhc',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '10', j: 2 }, { i: '0', j: 3 }, { i: '10', j: 3 }, { i: '0', j: 4 }, { i: '10', j: 4 }, { i: '0', j: 5 }, { i: '10', j: 5 } ], css_id: 'tinytable_css_q61a86afftl1uhw28lhl',}, 
+          { positions: [ { i: '-1', j: 2 }, { i: '-1', j: 4 } ], css_id: 'tinytable_css_5107v01t13mhlfkxbp8n',}, 
+          { positions: [ { i: '13', j: 1 } ], css_id: 'tinytable_css_4idlxs93rinky10z6dar',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 } ], css_id: 'tinytable_css_bq2a0pa0mc3c4dnx0ilz',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '10', j: 1 } ], css_id: 'tinytable_css_mboboa744ntyesdkmhum',}, 
+          { positions: [ { i: '-1', j: 1 } ], css_id: 'tinytable_css_3va3iayiwkeoy048o9s3',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_klqdmibatx1lfdhbelpl.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_hhn9tfij0iqj91xnryr0, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_hhn9tfij0iqj91xnryr0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_bh338cdh32w7pg01rlho, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_bh338cdh32w7pg01rlho {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 3%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_27177w3915t9456sb4mt, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_27177w3915t9456sb4mt {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_4zhhqgf0bor5lrn6nzhc, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_4zhhqgf0bor5lrn6nzhc { text-align: center }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_q61a86afftl1uhw28lhl, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_q61a86afftl1uhw28lhl {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_5107v01t13mhlfkxbp8n, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_5107v01t13mhlfkxbp8n {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 3%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_4idlxs93rinky10z6dar, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_4idlxs93rinky10z6dar {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_bq2a0pa0mc3c4dnx0ilz, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_bq2a0pa0mc3c4dnx0ilz { text-align: left }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_mboboa744ntyesdkmhum, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_mboboa744ntyesdkmhum {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_klqdmibatx1lfdhbelpl td.tinytable_css_3va3iayiwkeoy048o9s3, #tinytable_klqdmibatx1lfdhbelpl th.tinytable_css_3va3iayiwkeoy048o9s3 {  position: relative; --border-bottom: 0; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_klqdmibatx1lfdhbelpl" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+<tr>
+<th scope="col" align="center" colspan="1" data-row="-1" data-col="1"> </th>
+<th scope="col" align="center" colspan="2" data-row="-1" data-col="2">Senate</th>
+<th scope="col" align="center" colspan="2" data-row="-1" data-col="4">House</th>
+</tr>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
+                <th scope="col" data-row="0" data-col="3">(2)</th>
+                <th scope="col" data-row="0" data-col="4">(3)</th>
+                <th scope="col" data-row="0" data-col="5">(4)</th>
+              </tr>
+        </thead>
+        <tfoot><tr><td colspan="5">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td></tr></tfoot>
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Exposure to Retaliatory Tariffs (%)</td>
+                  <td data-row="1" data-col="2">0.08</td>
+                  <td data-row="1" data-col="3"></td>
+                  <td data-row="1" data-col="4">0.09</td>
+                  <td data-row="1" data-col="5"></td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.12)</td>
+                  <td data-row="2" data-col="3"></td>
+                  <td data-row="2" data-col="4">(0.10)</td>
+                  <td data-row="2" data-col="5"></td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Exposure to Canadian Trade (%)</td>
+                  <td data-row="3" data-col="2"></td>
+                  <td data-row="3" data-col="3">0.07*</td>
+                  <td data-row="3" data-col="4"></td>
+                  <td data-row="3" data-col="5">-0.00</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2"></td>
+                  <td data-row="4" data-col="3">(0.03)</td>
+                  <td data-row="4" data-col="4"></td>
+                  <td data-row="4" data-col="5">(0.02)</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Republican incumbent</td>
+                  <td data-row="5" data-col="2">0.93</td>
+                  <td data-row="5" data-col="3">0.54</td>
+                  <td data-row="5" data-col="4">0.48</td>
+                  <td data-row="5" data-col="5">0.75</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2">(1.04)</td>
+                  <td data-row="6" data-col="3">(0.97)</td>
+                  <td data-row="6" data-col="4">(0.73)</td>
+                  <td data-row="6" data-col="5">(0.72)</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">Trump 2024 two-party share (%)</td>
+                  <td data-row="7" data-col="2">-0.45***</td>
+                  <td data-row="7" data-col="3">-0.41***</td>
+                  <td data-row="7" data-col="4">-0.15+</td>
+                  <td data-row="7" data-col="5">-0.16*</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2">(0.10)</td>
+                  <td data-row="8" data-col="3">(0.07)</td>
+                  <td data-row="8" data-col="4">(0.08)</td>
+                  <td data-row="8" data-col="5">(0.08)</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">Constant</td>
+                  <td data-row="9" data-col="2">17.64**</td>
+                  <td data-row="9" data-col="3">14.67***</td>
+                  <td data-row="9" data-col="4">1.50</td>
+                  <td data-row="9" data-col="5">2.72</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1"></td>
+                  <td data-row="10" data-col="2">(5.49)</td>
+                  <td data-row="10" data-col="3">(3.97)</td>
+                  <td data-row="10" data-col="4">(4.52)</td>
+                  <td data-row="10" data-col="5">(4.05)</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">Num.Obs.</td>
+                  <td data-row="11" data-col="2">208</td>
+                  <td data-row="11" data-col="3">208</td>
+                  <td data-row="11" data-col="4">90</td>
+                  <td data-row="11" data-col="5">90</td>
+                </tr>
+                <tr>
+                  <td data-row="12" data-col="1">R2</td>
+                  <td data-row="12" data-col="2">0.419</td>
+                  <td data-row="12" data-col="3">0.496</td>
+                  <td data-row="12" data-col="4">0.103</td>
+                  <td data-row="12" data-col="5">0.090</td>
+                </tr>
+                <tr>
+                  <td data-row="13" data-col="1">R2 Adj.</td>
+                  <td data-row="13" data-col="2">0.410</td>
+                  <td data-row="13" data-col="3">0.488</td>
+                  <td data-row="13" data-col="4">0.071</td>
+                  <td data-row="13" data-col="5">0.058</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Looking at <a href="#tbl-model-summary" class="quarto-xref">Table&nbsp;2</a>, we see almost no effect of the two different ways of measuring a state’s exposure to Canadian trade on Republican support now. The only exception is that it appears that Republicans are doing slightly <em>better</em> in Senate elections in states with high levels of exposure to Canadian trade; not worse. To be clear, this is a very small effect. For each increased percentage point in exposure to Canadian trade, the average Republican Senate candidate is doing about 0.07 percentage points better than would be predicted.</p>
+<p>Some of this result comes from one specific state, Maine, where there is a combination of high exposure to Canadian trade (59%) <em>and</em> the Republican candidate, long-time Senator Susan Collins is polling significantly ahead of Trump’s 2024 election result in that state. So that is a very idiosyncratic result of a border state, with a lot of Canadian trade and an already popular Senator, doing better than Trump did in the same state.</p>
+<p>If we look at the row for Trump’s 2024 two-party share, the real story emerges. Across the board, there are negative relationships between the level of support for the Republicans in 2024 and the poll results in the same states and same districts today. For each percentage point that Trump won in 2024, Republican candidates are losing about 0.41 to 0.45 percentage points in Senate polls and losing between 0.15 and 0.16 percentage points in House district polls, controlling for incumbency status and Canadian trade.</p>
+<p>This is consistent with what a lot of political science research into US midterm elections which emphasize the thermostatic nature of voting patterns. There is some dynamic that leads to one party winning a presidential election and then, frustrated with administration’s inability to live up to standards, there is a backlash against it.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>To visualize this effect, <a href="#fig-thermostatic" class="quarto-xref">Figure&nbsp;1</a> shows the percentage point change in the president’s party’s share of the two-party House vote at every midterm from 1950 to 2022. So, going into these midterms, Trump was already in trouble, and he was in trouble precisely in those states he did the best, precisely because those levels were probably somewhat elevated.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-thermostatic" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-thermostatic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="us_canada_trade_conflict_files/figure-html/fig-thermostatic-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-thermostatic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Change in the president’s party’s share of the two-party House vote at each midterm, 1950-2022
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Overall, there is not a lot of evidence in these data that the US-Canada trade conflict is having any discernible effect on poll results for Republican candidates as we head into tomorrow’s elections. We might have expected the Republicans to be doing worse in states that are most heavily linked to Canada via export or import, or we might have expected the same in those states whose exports were dominated by products now subject to Canadian retaliatory tariffs, but that doesn’t show up.</p>
+<p>How do we square these results with the observations that the Mike Rogers campaign seems to think it’s important for him to distance himself from the trade conflict? There are three possibilities. First, there is a pretty big discrepancy here where we are comparing district level results with state level measures of US-Canada trade. There are in fact measures of US-Canada trade at the <em>county</em> level, but our measures of US-Canada trade are at the <em>state</em> level. A state like Michigan is a big place, but it’s not clear that a voter in the Upper Peninsula would care all that much about a US-Canada conflict in the same way that an auto-worker in Detroit might. When we get actual vote results, it might be possible to more closely link US-Canada trade to the district level results. Second, these polls come from October, some of which were fielded <em>after</em> Mike Rogers aired the ad distancing himself from the conflict. That means that the null effect here might actually be a product of an earlier effect but which spurred a candidate to change strategy.</p>
+<p>A third possibility is simply that the US-Canada trade conflict is actually having an effect, but it’s not actually linked to whether or not a state trades heavily with Canada or not, but rather it is simply one big piece of bad news that is circulating in the media environment, contributing negatively to the president’s approval levels. On this account, everyone is suffering, but repudiating it is only seen as a vote winner in states with some high level of exposure to Canadian trade such as Maine and Michigan.</p>
 </section>
 
 
@@ -534,6 +336,8 @@ Table&nbsp;1: Canada trade measures for each state in the polling data (%)
 <li id="fn4"><p>Statistics Canada, <a href="https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde">“Canadian International Merchandise Trade Web Application (CIMT), 2023–2026”</a>, Open Government Portal.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>CBC News, <a href="https://www.cbc.ca/news/canada/canada-states-hurt-tariffs-9.7321614">“How will each state be affected by Canada’s tariff retaliation?”</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p>U.S. Census Bureau data via the International Trade Administration, <a href="https://www.trade.gov/data-visualization/tradestats-express-trade-partner-state">“TradeStats Express: Trade by Partner by State”</a>, annual 2025, all merchandise.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Abramowitz, Alan I. “Name Familiarity, Reputation, and the Incumbency Effect in a Congressional Election.” Western Political Quarterly 28, no. 4 (1975): 668–84. <a href="https://doi.org/10.1177/106591297502800405">https://doi.org/10.1177/106591297502800405</a>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Grossmann, Matt, and Christopher Wlezien. “A Thermostatic Model of Congressional Elections.” American Politics Research 52, no. 4 (2024): 355–66. <a href="https://doi.org/10.1177/1532673X241253813">https://doi.org/10.1177/1532673X241253813</a>.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main>
 <!-- /main column -->
