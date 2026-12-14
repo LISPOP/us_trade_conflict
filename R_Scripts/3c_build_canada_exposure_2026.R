@@ -66,35 +66,10 @@ tariff_by_industry <- function(imp) {
   x[, .(ts = sum(ts * fcoalesce(split, 1))), by = .(naics3, order)]
 }
 
-# 4. County jobs by industry (County Business Patterns 2023) --------
-cbp_url <- "https://www2.census.gov/programs-surveys/cbp/datasets/2023/%s.zip"
-read_cbp <- function(name) fread(cmd = sprintf("unzip -p '%s' %s.txt", fetch(sprintf(cbp_url, name), paste0(name, ".zip")), name),
-                                 colClasses = "character")
-co <- read_cbp("cbp23co")[, .(st = fipstate, fips = paste0(fipstate, fipscty), naics, emp = as.numeric(emp))]
-co <- co[substr(fips, 3, 5) != "999" | grepl("^3\\d\\d///$", naics)]   # keep statewide mfg rows for sums
-sf <- read_cbp("cbp23st")[lfo == "-", .(st = fipstate, naics, emp = as.numeric(emp))]
-real <- function(f) substr(f, 3, 5) != "999"
-
-# Fill missing industry detail in manufacturing (CBP gives some counties only the sector total)
-pub <- co[grepl("^3\\d\\d///$", naics), .(st, fips, naics3 = substr(naics, 1, 3), emp)]
-gap <- co[naics == "31----" & real(fips), .(st, fips, total = emp)]
-gap[pub[, .(det = sum(emp)), by = fips], on = "fips", det := i.det][, gap := pmax(total - fcoalesce(det, 0), 0)]
-res <- sf[grepl("^3\\d\\d///$", naics), .(st, naics3 = substr(naics, 1, 3), state_emp = emp)]
-res[pub[, .(cty = sum(emp)), by = .(st, naics3)], on = .(st, naics3), cty := i.cty][, resid := pmax(state_emp - fcoalesce(cty, 0), 0)]
-imp <- gap[gap > 0][res, on = "st", allow.cartesian = TRUE, nomatch = 0][!pub, on = .(fips, naics3)]
-imp[, w := if (sum(resid) > 0) resid / sum(resid) else state_emp / sum(state_emp), by = fips]
-
-jobs <- rbind(co[grepl("^\\d{3}///$", naics) & real(fips), .(fips, naics3 = substr(naics, 1, 3), emp, filled = FALSE)],
-              imp[, .(fips, naics3, emp = gap * w, filled = TRUE)])
-jobs[, share := emp / sum(emp), by = naics3]                      # county share of US jobs
-
-# 5. Residents aged 15-64, July 2023 (Census estimates) -------------
-pop <- fread(fetch(
-  "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/cc-est2025-agesex-all.csv",
-  "cc-est2025-agesex-all.csv"), encoding = "Latin-1",
-  select = c("STATE", "COUNTY", "STNAME", "CTYNAME", "YEAR", "AGE1544_TOT", "AGE4564_TOT"))[YEAR == 5]
-pop <- pop[, .(fips = sprintf("%02d%03d", STATE, COUNTY), state = STNAME, county = CTYNAME,
-               pop1564 = AGE1544_TOT + AGE4564_TOT)]
+# 4-5. County jobs (CBP 2023) and residents aged 15-64 ----------------
+source(here("R_Scripts/county_jobs.R"))
+cj <- county_jobs(); jobs <- cj$jobs; gap <- cj$gap; imp <- cj$imp
+pop <- county_pop()
 
 # 6. County shock -------------------------------------------------
 county_tariff <- function(ind, j = jobs) {

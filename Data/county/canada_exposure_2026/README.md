@@ -78,5 +78,8 @@ if it is missing.
   high.
 - 17% of tariff dollars come from filled-in jobs. Over half of the score comes
   from filled-in jobs in 1,450 mostly small counties; `filled_share` flags them.
+- Only the increases of 8 Sep 2026 are counted. Canada's original 25% on US
+  steel and aluminum (March 2025) and its other 2025 counter-tariffs, most of
+  them repealed in September 2025, are not.
 - The surtax as written. Remission orders (relief for some importers) and the
   autos counter-tariffs are not counted.

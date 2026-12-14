@@ -57,5 +57,7 @@ Data/nyt_raw/
 # Replication archives (script 4 downloads them if missing)
 Data/county/*/*.zip
 
-# County exposure downloads (re-fetched by R_Scripts/3c_build_canada_exposure_2026.R)
+# County exposure downloads (re-fetched by scripts 3c, 3d and 3e)
 Data/county/canada_exposure_2026/raw/
+Data/county/us_tariff_exposure_2026/raw/
+Data/county/controls_2026/raw/

@@ -1,8 +1,9 @@
 # County-level data sources: 2026 midterm vote and trade exposure
 
 Compiled 2026-11-11. Updated 2026-12-03 with Canada's September 2026 tariff
-orders, our county exposure measure and new results sources. Links were
-checked on those dates.
+orders, our county exposure measure and new results sources, and 2026-12-14
+with US tariffs on Canadian goods and county controls. Links were checked on
+those dates.
 
 ## Downloaded to `Data/county/` (2026-11-11)
 
@@ -148,6 +149,23 @@ Downloaded by the script into `raw/` (not in git):
   https://www2.census.gov/programs-surveys/cbp/datasets/2023/
 - Census county population by age, Vintage 2025 (July 2023 used):
   https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/
+
+### US tariffs on Canadian goods, 2025-2026 (built 2026-12-14)
+
+`R_Scripts/3d_build_us_tariff_exposure_2026.R` applies the same method to US
+tariffs on imports from Canada. Files, tariff rounds, sources, checks and
+limits: `Data/county/us_tariff_exposure_2026/README.md`. County controls for
+the models: `Data/county/controls_2026/README.md` (script 3e).
+
+Before running models:
+
+- The US measure and Canada's retaliation hit nearly the same counties (rank
+  correlation 0.96).
+- The Canadian measure counts only the September 2026 increases. Canada's
+  original 25% on US steel and aluminum began in March 2025, after the 2024
+  election, so a 2024-to-2026 comparison should arguably include it.
+- Connecticut drops out of every 2024-to-2026 model: its 2024 votes are by
+  planning region and its 2026 votes by old county.
 
 ### Other county exposure sources (other tariff rounds)
 
